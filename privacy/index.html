@@ -227,9 +227,9 @@ function setLang(code){
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.set===code)));
   document.querySelectorAll('[data-ui]').forEach(el=>el.textContent=UI[code][el.dataset.ui]);
   themeLabels(code);
-  try{localStorage.setItem('asasly.lang',code);}catch(e){}
 }
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.set)));
+// Only a press here is a choice of language: opening this page in English (it has two languages) keeps the site's own, such as French.
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.set);try{localStorage.setItem('asasly.lang',b.dataset.set);}catch(e){}}));
 const THEME_UI={en:{themeLabel:'Theme',themeLight:'Light',themeSystem:'System',themeDark:'Dark'},ar:{themeLabel:'المظهر',themeLight:'نهاري',themeSystem:'النظام',themeDark:'ليلي'}};
 const THEME_KEY='asasly.theme';
 function savedTheme(){let v=null;try{v=localStorage.getItem(THEME_KEY);}catch(e){} return v==='light'||v==='dark'?v:'system';}
