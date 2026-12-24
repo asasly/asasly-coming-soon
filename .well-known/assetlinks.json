@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.asasly.arabic.language",
+      "sha256_cert_fingerprints": [
+        "5F:6A:B8:BE:A7:EA:2E:DC:42:66:74:7A:00:D5:42:63:7B:7F:0A:22:B9:9E:EE:F5:36:3D:AD:D2:E4:B8:2E:D0"
+      ]
+    }
+  }
+]
