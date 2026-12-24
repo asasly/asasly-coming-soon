@@ -202,7 +202,12 @@ footer a{color:var(--text-2); text-decoration:none; padding-block:7px} footer a:
   .theme button svg{width:15px; height:15px}
   /* the longest language name (Bahasa Indonesia) is shortened with an ellipsis instead of wrapping to two lines */
   .langs{display:block; max-width:calc(100vw - 248px); overflow:hidden; text-overflow:ellipsis}
-  .langs i, :root[lang="ar"] #langOwn, :root:not([lang="ar"]) #langAr{display:none}
+  .langs i, #langAr{display:none}
+}
+/* Whoever reads the site in Arabic sees both names there too, where the bar has room for them: Arabic is on the page, not in the list */
+@media (min-width:360px) and (max-width:600px){
+  :root[lang="ar"] :is(.langs i, #langAr){display:inline}
+  :root[lang="ar"] .langs i{margin:0 .35em}
 }
 /* Wide screens: one screen, in five columns: the visitor's language, a phone, the mark with the name and the button, a phone, and the Arabic. Each
    text stands level with its own translation, and the six cards are of one height. An iPad on its side has the height for it from 1100 px on. */
@@ -683,9 +688,9 @@ function applyLanguage(code) {
   document.querySelectorAll(".theme button").forEach(b => { b.title = b.getAttribute("aria-label"); });
   const name = document.getElementById("langOwn");
   name.textContent = own.native; name.lang = own.code;
-  document.getElementById("langBtn").setAttribute("aria-label", dict.langLabel + ": " + lang.native);
+  document.getElementById("langBtn").setAttribute("aria-label", dict.langLabel + ": " + own.native);
   document.querySelectorAll("#langList .lang-opt").forEach(o => {
-    o.setAttribute("aria-selected", String(o.dataset.lang === lang.code));
+    o.setAttribute("aria-selected", String(o.dataset.lang === own.code));
   });
   try { localStorage.setItem(STORAGE_KEY, lang.code); } catch (e) {}
 }
@@ -694,7 +699,8 @@ function buildSwitcher() {
   const btn = document.getElementById("langBtn");
   const list = document.getElementById("langList");
   const span = (text, code) => { const s = document.createElement("bdi"); s.textContent = text; s.lang = code; return s; };
-  LANGUAGES.forEach(l => {
+  // The list chooses what stands beside the Arabic, so Arabic itself is not in it (24 Dec 2026)
+  LANGUAGES.filter(l => l.code !== "ar").forEach(l => {
     const li = document.createElement("li");
     li.className = "lang-opt"; li.setAttribute("role", "option"); li.tabIndex = -1; li.dataset.lang = l.code;
     const top = document.createElement("span"); top.className = "lang-native";
@@ -703,7 +709,7 @@ function buildSwitcher() {
     if (l.english !== l.native) sub.appendChild(span(l.english, "en"));
     if (l.arabic !== l.native) sub.appendChild(span(l.arabic, "ar"));
     li.append(top, sub);
-    li.addEventListener("click", () => { applyLanguage(l.code); close(true); });
+    li.addEventListener("click", () => { choose(l.code); close(true); });
     list.appendChild(li);
   });
   const opts = () => [...list.querySelectorAll(".lang-opt")];
@@ -727,6 +733,14 @@ function buildSwitcher() {
     else if (e.key === "Escape" || e.key === "Tab") { close(e.key === "Escape"); }
   });
   document.addEventListener("click", e => { if (!list.hidden && !e.target.closest("#langSwitcher")) close(false); });
+}
+
+// Whoever reads the site in Arabic has English beside it. For a phone in Arabic, choosing English is their page as it opens, its bar in Arabic too; for any
+// other phone it is the page in English, and so the way out of Arabic chosen before. What is chosen already stays as it is.
+const phoneFirst = () => ((navigator.languages || [])[0] || navigator.language || "").split("-")[0];
+function choose(code) {
+  const next = code === "en" && phoneFirst() === "ar" ? "ar" : code;
+  if (next !== document.documentElement.lang) applyLanguage(next);
 }
 
 function initialLanguage() {
