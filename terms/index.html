@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
 <script>try{var t=localStorage.getItem("asasly.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<script>{let l="";try{l=localStorage.getItem("asasly.lang")||""}catch(e){}if((l||navigator.language||"").split("-")[0]==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}}</script>
+<script>{let l=location.hash.slice(1);if(l!=="ar"&&l!=="en"){l="";try{l=localStorage.getItem("asasly.lang")||""}catch(e){}}if((l||navigator.language||"").split("-")[0]==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}}</script>
 <style>
 :root{--navy:#12325D;--accent:#2A74C8;--tint:#E6F0FB;--line:#C9DCF2;--bg:#F6F9FD;--surface:#FFFFFF;--on-accent:#FFFFFF;--text:#12325D;--text-2:#4F6E92;
  --font-body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -91,7 +91,7 @@ footer a[aria-current="page"]{color:var(--text);font-weight:500}
 <h1>Terms of Use</h1>
 <p class="updated">Last updated: 29 September 2026</p>
 <p>These terms are an agreement between you and Asasly, operated by Tamer Saqr, Egypt (“Asasly”, “we”, “us”). They apply to our website asasly.com and our apps, starting with Asasly Arabic (together, the “services”). By using the services you accept these terms. If you do not accept them, please do not use the services.</p>
-<p>How we handle your information is explained in our <a href="/privacy/">Privacy Policy</a>.</p>
+<p>How we handle your information is explained in our <a href="/privacy/#en">Privacy Policy</a>.</p>
 <section><h2><span class="n">1.</span> Who may use the services</h2>
 <p>You must be at least 13 years old to use the services on your own. Younger children may use them only under the supervision of a parent or guardian, who accepts these terms on their behalf.</p>
 </section>
@@ -142,7 +142,7 @@ footer a[aria-current="page"]{color:var(--text);font-weight:500}
 <h1>شروط الاستخدام</h1>
 <p class="updated">آخر تحديث: 29 سبتمبر 2026</p>
 <p>هذه الشروط اتفاق بينك وبين منصة Asasly، التي يتولى تشغيلها تامر صقر (Tamer Saqr) في مصر، ويُشار إليها هنا باسمها أو بضمير المتكلم. وتسري على موقعنا asasly.com وعلى تطبيقاتنا، بدءًا بتطبيق Asasly Arabic، ويُشار إليها مجتمعة بـ«الخدمات». وباستعمالك الخدمات فإنك تقبل هذه الشروط، فإن لم تقبلها فنرجو ألا تستعمل الخدمات.</p>
-<p>وتوضح <a href="/privacy/">سياسة الخصوصية</a> كيف نتعامل مع معلوماتك.</p>
+<p>وتوضح <a href="/privacy/#ar">سياسة الخصوصية</a> كيف نتعامل مع معلوماتك.</p>
 <section><h2><span class="n">1.</span> من يحق له استعمال الخدمات</h2>
 <p>يجب أن تكون في الثالثة عشرة فما فوق لتستعمل الخدمات بنفسك. ولا يستعملها من هم أصغر إلا بإشراف أحد الوالدين أو ولي الأمر، الذي يقبل هذه الشروط نيابة عنهم.</p>
 </section>
@@ -203,10 +203,11 @@ function setLang(code){
   document.querySelectorAll('article').forEach(a=>a.hidden = a.dataset.lang!==code);
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.set===code)));
   document.querySelectorAll('[data-ui]').forEach(el=>el.textContent=UI[code][el.dataset.ui]);
+  document.querySelectorAll('footer a:not([data-ui=home]):not([aria-current])').forEach(a=>a.hash=code);   // the other page opens in the language of this one
   themeLabels(code);
 }
 // Only a press here is a choice of language: opening this page in English (it has two languages) keeps the site's own, such as French.
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.set);try{localStorage.setItem('asasly.lang',b.dataset.set);}catch(e){}}));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.set);if(location.hash)history.replaceState(null,'',location.pathname);try{localStorage.setItem('asasly.lang',b.dataset.set);}catch(e){}}));
 const THEME_UI={en:{themeLabel:'Theme',themeLight:'Light',themeSystem:'System',themeDark:'Dark'},ar:{themeLabel:'المظهر',themeLight:'نهاري',themeSystem:'النظام',themeDark:'ليلي'}};
 const THEME_KEY='asasly.theme';
 function savedTheme(){let v=null;try{v=localStorage.getItem(THEME_KEY);}catch(e){} return v==='light'||v==='dark'?v:'system';}
@@ -222,7 +223,7 @@ document.querySelectorAll('.theme button').forEach(b=>b.addEventListener('click'
 }));
 window.addEventListener('storage',e=>{if(e.key===THEME_KEY) showTheme(savedTheme());});
 showTheme(savedTheme());
-setLang(document.documentElement.lang);   // chosen in the head: the site's choice, else the phone's (a store's link brings visitors who never saw the home page)
+setLang(document.documentElement.lang);   // chosen in the head: the link's (#ar or #en, from the home page's two sides), else the site's choice, else the phone's (a store's link brings visitors who never saw the home page)
 </script>
 </body>
 </html>

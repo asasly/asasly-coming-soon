@@ -30,7 +30,7 @@
 <!-- Fonts (3 Oct 2026): IBM Plex Sans Arabic for everything, IBM Plex Sans completes Cyrillic and a few Turkish letters. The second link holds the fonts of the scripts it does not cover. -->
 <!-- The words do not wait for the fonts' server: they show in the device's own font until the sheet arrives -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"><style>.phones{display:none}</style></noscript>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"><style>.site-header, .phone{display:none} .shots p{position:static!important}</style></noscript>
 <script>try{var t=localStorage.getItem("asasly.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{
@@ -85,6 +85,10 @@ a{color:inherit}
 .lang{position:relative; justify-self:center; order:2}
 .lang-btn{display:flex; align-items:center; gap:8px; font:inherit; font-size:14px; color:var(--text); background:transparent; border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer}
 .lang-btn svg{width:16px; height:16px; flex:none; color:var(--text-2)}
+.langs{display:flex; gap:.45em; white-space:nowrap}
+.langs i{font-style:normal; color:var(--text-2)}
+#langOwn:empty + i{display:none}
+.langs i, #langAr{font-family:var(--font-main)}
 .lang-btn .chev{width:12px; height:12px; transition:transform .2s}
 .lang-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .lang-list{position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); z-index:20; margin:0; padding:6px; list-style:none; width:min(280px, calc(100vw - 32px)); max-height:min(70vh, 520px); overflow-y:auto;
@@ -101,18 +105,18 @@ a{color:inherit}
 .lang-opt [lang="bn"]{font-family:"Noto Sans Bengali",sans-serif}
 .lang-opt [lang="zh"]{font-family:"Noto Sans SC",sans-serif}
 
-/* Two languages at once (24 Dec 2026): the slogan, the button and the three titles are a line of Arabic, the same for every visitor, and under it the
-   same words in the visitor's language, a little smaller and in a blue of its own. All the rest is in the visitor's language alone. */
-.ar, [data-beside]{display:block}
+/* Two languages at once (24 Dec 2026): every text of the page stands in Arabic, the same for every visitor, and in the visitor's language. On a
+   computer each has a side of its own, Arabic on the right and the visitor's on the left, with the mark, the name and the two phones between
+   them; on a phone the two follow each other. The headings of the visitor's language are in a blue of their own. */
 .ar{font-family:var(--font-main)}
-[data-beside]{font-weight:600; color:var(--beside)}
+.own h2, .slogan [data-i18n]{color:var(--beside)}
+main, footer{direction:ltr}
 
 /* Text fonts for the scripts IBM Plex Sans Arabic does not cover (Urdu keeps Nastaliq); the name keeps --font-main */
 :root[lang="hi"]{--font-body:"IBM Plex Sans Devanagari","IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
 :root[lang="bn"]{--font-body:"Noto Sans Bengali","IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
 :root[lang="zh"]{--font-body:"Noto Sans SC","IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
 :root[lang="ur"]{--font-body:"Noto Nastaliq Urdu","IBM Plex Sans Arabic",serif}
-:root[lang="ur"] body{line-height:2.3}
 /* main frames the decorative wave, so it sits just above the footer on every width; its bottom padding is the wave's room */
 main{position:relative; max-width:1080px; margin-inline:auto; padding:0 20px 168px}
 .hero{padding:14px 0 0; display:flex; flex-direction:column; align-items:center; text-align:center}
@@ -124,60 +128,65 @@ main{position:relative; max-width:1080px; margin-inline:auto; padding:0 20px 168
 /* the decorative wave is part of the identity: never mirrored */
 .hero h1{position:relative; margin:8px 0 0; font-family:var(--font-main); font-weight:600; font-size:clamp(40px, 11.4vw, 64px); line-height:1.05; white-space:nowrap}
 .slogan{position:relative; margin:2px auto 0; max-width:32ch; font-size:clamp(18px, 5vw, 24px); line-height:1.45; font-weight:700; color:var(--text)}
-.slogan [data-beside]{margin-top:.15em; font-size:.8em}
+.slogan > span, .early > span, .soon > span{display:block}
+.slogan [data-i18n]{margin-top:.15em; font-size:.8em; font-weight:600}
 .early{position:relative; display:inline-block; margin-top:14px; padding:11px 30px; border-radius:999px; background:var(--blue); color:#fff; font-weight:600; font-size:17px; line-height:1.4; text-decoration:none; box-shadow:0 12px 26px -16px rgba(23,40,61,.7)}
 .early .ar{font-weight:700}
-.early [data-beside]{font-weight:500; font-size:.84em; line-height:1.35; color:inherit}
+.early [data-i18n]{font-weight:500; font-size:.84em; line-height:1.35}
 .early:hover{filter:brightness(1.08)}
 .early:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:999px}
 .soon{position:relative; margin:8px auto 0; font-size:14px; line-height:1.6; color:var(--text-2)}
 
 /* The two phones are real screens of the app, photographed from its built file: lesson 1's path, and a question on a letter. Each is
    here in the app's day look and in its night look; the page shows the one that goes with its own colour mode, by the same rules as above */
-.shots{--phone:min(158px, 41vw); position:relative; margin-top:16px; text-align:center}
-.phones{display:flex; justify-content:center; gap:calc(var(--phone) * .13)}
+.shots{--phone:min(158px, 41vw); position:relative; display:flex; justify-content:center; gap:calc(var(--phone) * .13); margin-top:16px; text-align:center}
+.view{width:var(--phone)}
 .phone{width:var(--phone); aspect-ratio:9/19; border-radius:calc(var(--phone) * .144); border:calc(var(--phone) * .03) solid var(--navy); background:var(--surface); box-shadow:0 22px 44px -24px rgba(23,40,61,.5); overflow:hidden}
 .phone.shot img{display:block; width:100%; height:100%; object-fit:cover; object-position:top}
 .phone.shot .night{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .phone.shot .day{display:none} :root:not([data-theme="light"]) .phone.shot .night{display:block}}
 :root[data-theme="dark"] .phone.shot .day{display:none}
 :root[data-theme="dark"] .phone.shot .night{display:block}
-.shots p{margin:14px 0 0; font-size:15px; line-height:1.6; color:var(--text-2)}
+.shots p{margin:14px 0 0; font-size:14px; line-height:1.6; color:var(--text-2)}
 
-/* Three short points, each card as high as its own text; a wide and high screen makes the three of one height */
+/* Three short points. Each is one card on a phone, the Arabic and under it the visitor's language; from 700 px on the two face each other */
 .points{position:relative; display:grid; gap:12px; max-width:520px; margin:26px auto 0}
-.point{display:flex; flex-direction:column; justify-content:center; border:1px solid var(--line); border-radius:18px; padding:16px 18px; text-align:center;
-  background:linear-gradient(to bottom, var(--card-tint), var(--surface) 70%)}
-.point h2{margin:0 0 4px; font-family:var(--font-body); font-weight:700; font-size:19px; line-height:1.45}
-.point h2 [data-beside]{font-size:.86em}
-.point p{margin:0 auto; font-size:15.5px; line-height:1.7; color:var(--text-2)}
-:root[lang="ar"] .point p{max-width:36ch}
+.pair{border:1px solid var(--line); border-radius:18px; background:linear-gradient(to bottom, var(--card-tint), var(--surface) 70%)}
+.point{padding:16px 18px; text-align:center}
+.pair .own{border-block-start:1px solid var(--line)}
+.point h2{margin:0 0 4px; font-family:var(--font-body); font-weight:700; font-size:18px; line-height:1.45}
+.point p{margin:0 auto; font-size:15px; line-height:1.65; color:var(--text-2)}
+.point h2.ar{font-family:var(--font-main); font-size:20px}
+.point p.ar{font-size:16px; line-height:1.7}
 /* centred text: spread words evenly over the lines so no line is left short */
 .slogan, .soon, .shots p, .point h2, .point p{text-wrap:balance}
 .ar span, [data-clauses] span{display:inline-block}
-/* Nastaliq (Urdu) hangs below its line and rises above it: these lines stay further apart than in the other languages */
+.whole{white-space:nowrap}
+/* Nastaliq (Urdu) hangs below its line and rises above it: its lines stay further apart than those of the other languages */
 :root[lang="ur"] .lang-btn{line-height:1.8}
-:root[lang="ur"] .slogan{line-height:2}
-:root[lang="ur"] .early, :root[lang="ur"] .soon{line-height:1.8}
-:root[lang="ur"] .ar{line-height:1.45}
-:root[lang="ur"] .early [data-beside]{line-height:1.7; padding-bottom:.35em}
-:root[lang="ur"] .shots p, :root[lang="ur"] .point h2, :root[lang="ur"] .point p{line-height:2.1}
+:root[lang="ur"] [data-i18n]{line-height:2.05}
+:root[lang="ur"] .slogan [data-i18n]{font-size:.72em}
+:root[lang="ur"] .early [data-i18n]{line-height:1.7; padding-bottom:.35em}
+:root[lang="ur"] [data-i18n] bdi{font-family:var(--font-main)}
+:root[lang="ur"] .soon [data-i18n], :root[lang="ur"] footer [data-i18n]{line-height:1.8}
 
-footer{max-width:1240px; margin-inline:auto; padding:24px; border-block-start:1px solid var(--line); color:var(--text-2); font-size:14px; text-align:center}
-/* Footer (items 4, 6, 11, 18): centred, balanced lines; an item never breaks inside, and the dot
-   sits in the gap before an item unless that item starts a line (tidyFooter marks it .ls) */
-/* the row reaches half a gap past each side, so the outer half-gaps of the first and last item on a line cost no width */
-.foot-row{margin:0 calc(var(--foot-gap) / -2);text-wrap:balance;--foot-gap:16px}
-.foot-item{display:inline-block;position:relative;margin-inline:calc(var(--foot-gap) / 2);white-space:nowrap}
-.foot-item + .foot-item::before{content:"\00B7";content:"\00B7" / "";position:absolute;inset-block-start:0;inset-inline-start:calc(-1 * var(--foot-gap));width:var(--foot-gap);text-align:center}
-.foot-item.ls::before{display:none}
+/* The footer has the same three parts: the visitor's language, the year and the address, and the Arabic; on a phone they follow each other */
+footer{max-width:1240px; margin-inline:auto; padding:20px 24px 24px; display:grid; gap:10px; border-block-start:1px solid var(--line); color:var(--text-2); font-size:14px; text-align:center}
+footer p{margin:0}
+footer .two{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; column-gap:1.4em}
+footer .two:last-child{order:-2} footer .two:first-child{order:-1}
+.links > *{white-space:nowrap}
+.links > * + *::before{content:"\00B7"; content:"\00B7" / ""; display:inline-block; width:1.4em; text-align:center}
 footer a{color:var(--text-2); text-decoration:none; padding-block:7px} footer a:hover{color:var(--text); text-decoration:underline}
-@media (min-width:700px) and (max-width:1099px){ .shots{--phone:200px} }
+@media (min-width:700px) and (max-width:1239px){
+  .shots{--phone:200px}
+  .points{max-width:900px}
+  .pair{display:grid; grid-template-columns:1fr 1fr; align-items:center}
+  .pair .own{order:-1; border-block-start:0; border-inline-end:1px solid var(--line)}
+}
 @media (max-width:720px){
   main{padding-bottom:104px}
   .hero-art .wave{height:90px}
-  /* the platform's line is longer than a phone is wide in most languages: it wraps there, balanced */
-  .foot-item.long{white-space:normal; text-wrap:balance}
 }
 /* Phones, and any window up to 600 px wide: the language button and the four buttons beside it must all fit in the bar, so the icon stands for
    the name (until 480 px alone, the night button went out of the screen in seven languages) */
@@ -192,46 +201,61 @@ footer a{color:var(--text-2); text-decoration:none; padding-block:7px} footer a:
   .theme button{width:27px; height:26px}
   .theme button svg{width:15px; height:15px}
   /* the longest language name (Bahasa Indonesia) is shortened with an ellipsis instead of wrapping to two lines */
-  #langCurrent{white-space:nowrap; max-width:calc(100vw - 248px); overflow:hidden; text-overflow:ellipsis}
+  .langs{display:block; max-width:calc(100vw - 248px); overflow:hidden; text-overflow:ellipsis}
+  .langs i, :root[lang="ar"] #langOwn, :root:not([lang="ar"]) #langAr{display:none}
 }
-/* Wide screens: three columns — the points on one side, the mark, the name, the slogan and the button in the middle, the phones on the
-   other side. Everything fits in one screen; the columns mirror automatically in right-to-left languages. */
-@media (min-width:1100px){
-  /* The whole page, wave and footer included, fits the screen height: sizes follow the viewport height, and on a screen that is narrow
-     for its height they follow its width, so a text does not take more lines than its card has room for */
-  :root{--u:min(1vh, .5vw)}
+/* Wide screens: one screen, in five columns: the visitor's language, a phone, the mark with the name and the button, a phone, and the Arabic. Each
+   text stands level with its own translation, and the six cards are of one height. An iPad on its side has the height for it from 1100 px on. */
+@media (min-width:1240px), (min-width:1100px) and (min-height:700px){
+  /* --w is the width of the page's content, and --u the step that every size follows: a share of the height that the header and the footer
+     (--bars) leave, or, where the window is narrow for its height, a share of the width. So the page keeps its look and its one screen
+     in every window. --v is the step of the visitor's side, smaller in the languages whose words are longer. */
+  :root{--w:min(95vw, 2000px); --bars:114px; --u:min((100vh - var(--bars)) / 84.5, var(--w) / 207); --v:var(--u)}
+  :root:is([lang="de"],[lang="pt"],[lang="id"],[lang="ur"]){--v:calc(.96*var(--u))}
+  :root[lang="ru"]{--v:calc(.94*var(--u))}
   body{display:flex; flex-direction:column; min-height:100vh; min-height:100dvh}
-  main{flex:1 0 auto; width:100%; max-width:min(95vw, 1840px); padding:clamp(2px,calc(.8*var(--u)),12px) clamp(12px,2vw,32px) clamp(44px,calc(9*var(--u)),110px);
-       display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); column-gap:clamp(30px,4.4vw,76px); align-items:center; align-content:center}
-  .hero{grid-column:2; grid-row:1; max-width:clamp(320px,29vw,560px); padding:0}
-  .hero-logo{width:clamp(136px,calc(31*var(--u)),440px); margin-top:0}
-  .hero h1{font-size:clamp(40px,calc(8.6*var(--u)),100px); margin-top:clamp(4px,var(--u),14px)}
-  .slogan{margin-top:clamp(2px,calc(.8*var(--u)),10px); font-size:clamp(18px,calc(3.5*var(--u)),38px); line-height:1.45}
-  .early{margin-top:clamp(10px,calc(2.4*var(--u)),26px); padding:clamp(6px,calc(1.15*var(--u)),13px) clamp(32px,calc(4.6*var(--u)),44px); font-size:clamp(16px,calc(2.6*var(--u)),25px)}
-  .soon{margin-top:clamp(6px,calc(1.2*var(--u)),14px); font-size:clamp(13px,calc(2.1*var(--u)),19px)}
-  .hero-art .wave{height:clamp(56px,calc(11*var(--u)),120px)}
-  .points{grid-column:1; grid-row:1; justify-self:end; width:100%; max-width:clamp(330px,27vw,510px); margin:0; gap:clamp(8px,calc(1.8*var(--u)),22px)}
-  .point{padding:clamp(6px,calc(1.6*var(--u)),20px) clamp(12px,1.2vw,18px)}
-  .point h2{font-size:clamp(15.5px,calc(2.7*var(--u)),24px); line-height:1.35}
-  .point p{font-size:clamp(13px,calc(2.12*var(--u)),18.5px); line-height:1.55}
-  :root[lang="ar"] .point h2{font-size:clamp(17px,calc(2.9*var(--u)),26px); line-height:1.45}
-  :root[lang="ar"] .point p{font-size:clamp(14px,calc(2.35*var(--u)),20.5px); line-height:1.65}
-  .shots{grid-column:3; grid-row:1; justify-self:start; margin:0; --phone:clamp(126px,min(calc(26.5*var(--u)),11.8vw),270px)}
-  .shots p{margin-top:clamp(8px,calc(1.8*var(--u)),18px); font-size:clamp(14px,calc(2.2*var(--u)),20px)}
-  footer{padding:8px 24px 10px; border-block-start:0; font-size:clamp(13px,calc(1.7*var(--u)),16px)}
-  /* Urdu's lines are higher, so its mark and slogan are a little smaller, and the page still fits */
-  :root[lang="ur"] .hero-logo{width:clamp(124px,calc(27*var(--u)),350px)}
-  :root[lang="ur"] .slogan{font-size:clamp(17px,calc(3.2*var(--u)),28px); line-height:1.85}
+  .bar, main, footer{width:var(--w); max-width:none; padding-inline:0}
+  main{flex:1 0 auto; display:grid; align-content:center; padding-block:calc(1.6*var(--u)) calc(8*var(--u))}
+  .stage{display:grid; grid-template:repeat(3,1fr) / minmax(0,1fr) auto auto auto minmax(0,1fr); column-gap:calc(.018*var(--w)); align-items:center}
+  .shots, .points, .pair{display:contents}
+  .hero{grid-area:1/3/4/4; width:calc(.245*var(--w)); padding:0}
+  .hero-logo{width:calc(31*var(--u)); margin-top:0}
+  .hero h1{font-size:min(8.4*var(--u), .038*var(--w)); margin-top:var(--u)}
+  .slogan{margin-top:calc(.8*var(--u)); font-size:max(17px, 3.4*var(--u))}
+  .early{margin-top:calc(2.1*var(--u)); padding:calc(1.15*var(--u)) calc(4.6*var(--u)); font-size:max(15px, 2.6*var(--u))}
+  .soon{margin-top:calc(1.2*var(--u)); font-size:max(12.5px, 2*var(--u))}
+  .hero-art .wave{height:calc(11*var(--u))}
+  /* both phones stand at one height, however many lines each caption takes: it hangs under its phone in a room of three lines */
+  .view{--phone:min(24.5*var(--u), .108*var(--w)); --note:max(12.5px, 1.95*var(--u)); grid-area:1/4/4/5; position:relative; padding-bottom:calc(5.3*var(--note))}
+  .view.own{grid-area:1/2/4/3}
+  .shots p{position:absolute; inset:calc(var(--phone) * 19 / 9 + .8*var(--note)) calc(var(--phone) * -.08) auto; margin:0; font-size:var(--note); line-height:1.5}
+  .point{grid-column:5; align-self:stretch; display:flex; flex-direction:column; justify-content:center; margin-block:calc(.9*var(--u)); padding:calc(1.4*var(--u)) calc(.0105*var(--w));
+         border:1px solid var(--line); border-radius:18px; background:linear-gradient(to bottom, var(--card-tint), var(--surface) 70%)}
+  .pair .own{grid-column:1; border:1px solid var(--line)}
+  .pair:nth-child(1) .point{grid-row:1} .pair:nth-child(2) .point{grid-row:2} .pair:nth-child(3) .point{grid-row:3}
+  .point h2{margin-bottom:.25em; font-size:max(14.5px, 2.5*var(--v)); line-height:1.35}
+  .point p{margin:0; font-size:max(13px, 2.15*var(--v)); line-height:1.5}
+  .point h2.ar{font-size:max(17px, 3*var(--u)); line-height:1.4}
+  .point p.ar{font-size:max(14px, 2.45*var(--u)); line-height:1.6}
+  footer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:20px; align-items:center; padding-block:8px 10px; border-block-start:0; font-size:clamp(12.5px, 1.75*var(--u), 16px)}
+  footer .two{justify-content:flex-start} footer .two:first-child, footer .two:last-child{order:0} footer .two:first-child[dir="rtl"]{justify-content:flex-end}
 }
-/* Where the three cards have room for the height of the tallest, they are equal: from this height on, and later in Urdu, whose lines are the highest */
-@media (min-width:1301px) and (min-height:780px){ :root:not([lang="ur"]) .points{grid-auto-rows:1fr} }
-@media (min-width:1301px) and (min-height:1000px){ .points{grid-auto-rows:1fr} }
-/* A low window has a thinner header and less room above the footer; and there Urdu's lines come a little closer */
-@media (min-width:1100px) and (max-height:620px){ .bar{padding-block:8px} main{padding-bottom:36px} }
-@media (min-width:1100px) and (max-height:860px){
-  :root[lang="ur"] .points{gap:clamp(6px,calc(1.2*var(--u)),12px)}
-  :root[lang="ur"] .point{padding-block:2px 7px}
-  :root[lang="ur"] .point h2{margin-bottom:2px; line-height:2}
+/* The narrower ones: in four languages the footer's line is as long as the window, and in two a long heading breaks where it can */
+@media (min-width:1240px) and (max-width:1399px), (min-width:1100px) and (max-width:1399px) and (min-height:700px){
+  :root:is([lang="de"],[lang="ru"]) footer{grid-template-columns:repeat(3,auto); justify-content:space-between}
+  :root:is([lang="ru"],[lang="id"]) .point h2 span{display:inline}
+  :root[lang="ur"] .slogan [data-i18n]{font-size:.66em}
+}
+@media (min-width:1240px) and (max-width:1339px), (min-width:1100px) and (max-width:1339px) and (min-height:700px){
+  :root:is([lang="fr"],[lang="pt"]) footer{grid-template-columns:repeat(3,auto); justify-content:space-between}
+  :root[lang="ur"] .own h2{font-size:14px}
+}
+/* A low window has a thinner header, less room above the footer, and cards that stand closer */
+@media (min-width:1240px) and (max-height:640px){
+  :root{--bars:100px}
+  .bar{padding-block:7px}
+  main{padding-bottom:calc(5*var(--u))}
+  .point{margin-block:calc(.6*var(--u)); padding-block:calc(.9*var(--u))}
 }
 @media (prefers-reduced-motion: no-preference){
   .hero h1,.slogan{animation:rise .7s ease-out both}
@@ -291,7 +315,6 @@ const translations = {
     "themeLight": "نهاري",
     "themeSystem": "النظام",
     "themeDark": "ليلي",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "الخصوصية",
     "legalTerms": "الشروط"
   },
@@ -315,7 +338,6 @@ const translations = {
     "themeLight": "Light",
     "themeSystem": "System",
     "themeDark": "Dark",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "Privacy",
     "legalTerms": "Terms"
   },
@@ -339,7 +361,6 @@ const translations = {
     "themeLight": "Clair",
     "themeSystem": "Système",
     "themeDark": "Sombre",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "Confidentialité",
     "legalTerms": "Conditions"
   },
@@ -363,7 +384,6 @@ const translations = {
     "themeLight": "Claro",
     "themeSystem": "Sistema",
     "themeDark": "Oscuro",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "Privacidad",
     "legalTerms": "Términos"
   },
@@ -387,7 +407,6 @@ const translations = {
     "themeLight": "Terang",
     "themeSystem": "Sistem",
     "themeDark": "Gelap",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "Privasi",
     "legalTerms": "Ketentuan"
   },
@@ -411,7 +430,6 @@ const translations = {
     "themeLight": "روشن",
     "themeSystem": "سسٹم",
     "themeDark": "تاریک",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "رازداری",
     "legalTerms": "شرائط"
   },
@@ -435,7 +453,6 @@ const translations = {
     "themeLight": "Açık",
     "themeSystem": "Sistem",
     "themeDark": "Koyu",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "Gizlilik",
     "legalTerms": "Koşullar"
   },
@@ -459,7 +476,6 @@ const translations = {
     "themeLight": "روشن",
     "themeSystem": "سیستم",
     "themeDark": "تیره",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "حریم خصوصی",
     "legalTerms": "شرایط"
   },
@@ -483,7 +499,6 @@ const translations = {
     "themeLight": "হালকা",
     "themeSystem": "সিস্টেম",
     "themeDark": "গাঢ়",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "গোপনীয়তা",
     "legalTerms": "শর্তাবলি"
   },
@@ -507,7 +522,6 @@ const translations = {
     "themeLight": "हल्का",
     "themeSystem": "सिस्टम",
     "themeDark": "गहरा",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "गोपनीयता",
     "legalTerms": "शर्तें"
   },
@@ -531,7 +545,6 @@ const translations = {
     "themeLight": "Claro",
     "themeSystem": "Sistema",
     "themeDark": "Escuro",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "Privacidade",
     "legalTerms": "Termos"
   },
@@ -555,7 +568,6 @@ const translations = {
     "themeLight": "Hell",
     "themeSystem": "System",
     "themeDark": "Dunkel",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "Datenschutz",
     "legalTerms": "Nutzungsbedingungen"
   },
@@ -579,7 +591,6 @@ const translations = {
     "themeLight": "Светлая",
     "themeSystem": "Как в системе",
     "themeDark": "Тёмная",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "Конфиденциальность",
     "legalTerms": "Условия"
   },
@@ -603,7 +614,6 @@ const translations = {
     "themeLight": "浅色",
     "themeSystem": "跟随系统",
     "themeDark": "深色",
-    "footer": "© 2026 Asasly",
     "legalPrivacy": "隐私",
     "legalTerms": "条款"
   }
@@ -624,7 +634,9 @@ function withBrand(s, dir) {
     return safe.replace(LATIN_RUN, run =>
       `<bdi dir="ltr"${run.startsWith("Asasly") ? ' class="brand"' : ""}>${run}</bdi>`);
   }
-  return safe.replace(/Asasly(?: (?:[A-Z][A-Za-z]*|of))*/g, m => `<span class="brand">${m}</span>`);
+  // a dash does not open a line, and a word such as Al-Qur’an is not cut at its hyphen
+  const whole = safe.replace(/ —/g, "\u00a0—").replace(/[^\s-]+(?:-[^\s-]+)+/g, m => `<span class="whole">${m}</span>`);
+  return whole.replace(/Asasly(?: (?:[A-Z][A-Za-z]*|of))*/g, m => `<span class="brand">${m}</span>`);
 }
 
 // A title of two clauses breaks between them where the line has room: each clause is one block of the line
@@ -653,49 +665,30 @@ function applyLanguage(code) {
   const lang = LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
   if (SCRIPT_FONTS[lang.code]) askFont(SCRIPT_FONTS[lang.code]);
   const dict = translations[lang.code];
-  // the language that stands under the Arabic lines: the visitor's own, and English for whoever reads the site in Arabic
-  const beside = lang.code === "ar" ? LANGUAGES.find(l => l.code === "en") : lang;
+  // the language that stands beside the Arabic: the visitor's own, and English for whoever reads the site in Arabic
+  const own = lang.code === "ar" ? LANGUAGES.find(l => l.code === "en") : lang;
   document.documentElement.lang = lang.code;
   document.documentElement.dir = lang.dir;
   document.title = dict.pageTitle;
+  document.querySelectorAll("[data-i18n], [data-own]").forEach(el => { el.lang = own.code; el.dir = own.dir; });
   document.querySelectorAll("[data-i18n]").forEach(el => {
-    const own = el.hasAttribute("data-beside") ? beside : lang;
-    const text = translations[own.code][el.dataset.i18n];
-    if (text === undefined) return;
-    if (own !== lang) { el.lang = own.code; el.dir = own.dir; } else { el.removeAttribute("lang"); el.removeAttribute("dir"); }
-    const html = withBrand(text, own.dir);
+    const html = withBrand(translations[own.code][el.dataset.i18n], own.dir);
     el.innerHTML = el.hasAttribute("data-clauses") ? clauses(html) : html;
   });
-  const ft = document.querySelector('[data-i18n="footer"]');
-  if (ft) ft.innerHTML = ft.innerHTML.replace(/20\d\d/, String(new Date().getFullYear()));
   // the ready email names the visitor's language
   document.getElementById("earlyBtn").href = "mailto:hello@asasly.com?subject=" + encodeURIComponent("Asasly Arabic early access [" + lang.code + "]");
-  tidyFooter();
   document.querySelectorAll("[data-i18n-label]").forEach(el => {
     el.setAttribute("aria-label", dict[el.dataset.i18nLabel] || "");
   });
   document.querySelectorAll(".theme button").forEach(b => { b.title = b.getAttribute("aria-label"); });
-  const cur = document.getElementById("langCurrent");
-  cur.textContent = lang.native; cur.lang = lang.code;
+  const name = document.getElementById("langOwn");
+  name.textContent = own.native; name.lang = own.code;
   document.getElementById("langBtn").setAttribute("aria-label", dict.langLabel + ": " + lang.native);
   document.querySelectorAll("#langList .lang-opt").forEach(o => {
     o.setAttribute("aria-selected", String(o.dataset.lang === lang.code));
   });
   try { localStorage.setItem(STORAGE_KEY, lang.code); } catch (e) {}
 }
-
-// Footer separators (item 18): a dot shows only between two items on the same line, never at the start or end of a line
-function tidyFooter() {
-  document.querySelectorAll(".foot-row").forEach(row => {
-    let prev = null;
-    row.querySelectorAll(".foot-item").forEach(item => {
-      const r = item.getBoundingClientRect();
-      item.classList.toggle("ls", prev !== null && r.top >= prev.bottom - 1);
-      prev = r;
-    });
-  });
-}
-if (document.fonts) document.fonts.addEventListener("loadingdone", tidyFooter);   // each time a font arrives, a language chosen later included
 
 function buildSwitcher() {
   const btn = document.getElementById("langBtn");
@@ -798,7 +791,7 @@ const showWords = () => document.documentElement.classList.remove("wait");
     <div class="lang" id="langSwitcher">
       <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="langList">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-        <span id="langCurrent"></span>
+        <span class="langs" dir="ltr"><bdi id="langOwn"></bdi><i aria-hidden="true">·</i><bdi id="langAr" lang="ar">العربية</bdi></span>
         <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
       </button>
       <ul class="lang-list" id="langList" role="listbox" hidden></ul>
@@ -807,6 +800,7 @@ const showWords = () => document.documentElement.classList.remove("wait");
 </header>
 
 <main>
+<div class="stage">
   <section class="hero" id="home">
     <div class="hero-art" aria-hidden="true">
       <svg class="wave" viewBox="0 0 400 120" preserveAspectRatio="none">
@@ -827,34 +821,45 @@ const showWords = () => document.documentElement.classList.remove("wait");
     </div>
     <div class="hero-logo" aria-hidden="true"><img class="sym" alt="" src="data:image/webp;base64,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"></div>
     <h1><span class="brand" dir="ltr">Asasly Arabic</span></h1>
-    <p class="slogan"><span class="ar" lang="ar" dir="rtl" translate="no"><span>أيًّا كانت لغتك،</span> <span>ابدأ العربية من الصفر</span></span> <span data-i18n="slogan" data-beside data-clauses>Whatever your language, start Arabic from zero</span></p>
-    <a class="early" id="earlyBtn" href="mailto:hello@asasly.com?subject=Asasly%20Arabic%20early%20access%20%5Ben%5D"><span class="ar" lang="ar" dir="rtl" translate="no">أريد التجربة المبكرة</span> <span data-i18n="early" data-beside>Get early access</span></a>
-    <p class="soon" data-i18n="soon">Coming soon to the App Store and Google Play</p>
+    <p class="slogan"><span class="ar" lang="ar" dir="rtl" translate="no"><span>أيًّا كانت لغتك،</span> <span>ابدأ العربية من الصفر</span></span> <span data-i18n="slogan" data-clauses>Whatever your language, start Arabic from zero</span></p>
+    <a class="early" id="earlyBtn" href="mailto:hello@asasly.com?subject=Asasly%20Arabic%20early%20access%20%5Ben%5D"><span class="ar" lang="ar" dir="rtl" translate="no">أريد التجربة المبكرة</span> <span data-i18n="early">Get early access</span></a>
+    <p class="soon"><span class="ar" lang="ar" dir="rtl" translate="no">قريبًا على ⁨App Store⁩ و ⁨Google Play⁩</span> <span data-i18n="soon">Coming soon to the App Store and Google Play</span></p>
   </section>
 
   <section class="shots">
-    <div class="phones">
-    <div class="phone levels shot" role="img" aria-label="Lesson 1 · Dars 1" data-i18n-label="shotPath"><img class="day" alt="" width="520" height="1125" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"><img class="night" alt="" width="520" height="1125" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"></div>
-    <div class="phone lesson shot" role="img" aria-label="Choose the sound of the letter" data-i18n-label="shotQuestion"><img class="day" alt="" width="520" height="1125" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"><img class="night" alt="" width="520" height="1125" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"></div>
-    </div>
-    <p data-i18n="shotsNote">Gradual steps on a clear path, and progress you can see.</p>
+    <div class="view own"><div class="phone levels shot" role="img" aria-label="Lesson 1 · Dars 1" data-i18n-label="shotPath"><img class="day" alt="" width="520" height="1125" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"><img class="night" alt="" width="520" height="1125" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"></div><p data-i18n="shotsNote">Gradual steps on a clear path, and progress you can see.</p></div>
+    <div class="view"><div class="phone lesson shot" role="img" aria-label="Choose the sound of the letter" data-i18n-label="shotQuestion"><img class="day" alt="" width="520" height="1125" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"><img class="night" alt="" width="520" height="1125" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"></div><p class="ar" lang="ar" dir="rtl" translate="no">خطوات متدرّجة على مسار واضح، وإنجاز مرئي.</p></div>
   </section>
 
   <section class="points">
-    <div class="point"><h2><span class="ar" lang="ar" dir="rtl" translate="no">العربية بالعربية</span> <span data-i18n="point1Title" data-beside data-clauses>Arabic through Arabic</span></h2><p data-i18n="point1">You grasp meaning first from images, interactive illustrations, sound and context, with your own language as a support when needed.</p></div>
-    <div class="point"><h2><span class="ar" lang="ar" dir="rtl" translate="no">من الصفر إلى الإتقان</span> <span data-i18n="point2Title" data-beside data-clauses>From zero to mastery</span></h2><p data-i18n="point2">From the letter to reading, writing, listening and pronunciation.</p></div>
-    <div class="point"><h2><span class="ar" lang="ar" dir="rtl" translate="no"><span>الفصحى أساسك،</span> <span>والعامية رفيقك</span></span> <span data-i18n="point3Title" data-beside data-clauses>Standard Arabic as your base, everyday Arabic alongside</span></h2><p data-i18n="point3">You learn Modern Standard Arabic, understood across the Arab world. It opens the Quran, books and media to you.</p></div>
+    <div class="pair">
+      <div class="point"><h2 class="ar" lang="ar" dir="rtl" translate="no">العربية بالعربية</h2><p class="ar" lang="ar" dir="rtl" translate="no">تفهم المعنى أولًا من الصورة والرسم التفاعلي والصوت والسياق، ولغتك سند عند الحاجة.</p></div>
+      <div class="point own"><h2 data-i18n="point1Title" data-clauses>Arabic through Arabic</h2><p data-i18n="point1">You grasp meaning first from images, interactive illustrations, sound and context, with your own language as a support when needed.</p></div>
+    </div>
+    <div class="pair">
+      <div class="point"><h2 class="ar" lang="ar" dir="rtl" translate="no">من الصفر إلى الإتقان</h2><p class="ar" lang="ar" dir="rtl" translate="no">من الحرف إلى القراءة والكتابة والسماع والنطق.</p></div>
+      <div class="point own"><h2 data-i18n="point2Title" data-clauses>From zero to mastery</h2><p data-i18n="point2">From the letter to reading, writing, listening and pronunciation.</p></div>
+    </div>
+    <div class="pair">
+      <div class="point"><h2 class="ar" lang="ar" dir="rtl" translate="no"><span>الفصحى أساسك،</span> <span>والعامية رفيقك</span></h2><p class="ar" lang="ar" dir="rtl" translate="no">تتعلم الفصحى التي يفهمها العرب جميعًا، فتفتح لك القرآن والكتب والإعلام.</p></div>
+      <div class="point own"><h2 data-i18n="point3Title" data-clauses>Standard Arabic as your base, everyday Arabic alongside</h2><p data-i18n="point3">You learn Modern Standard Arabic, understood across the Arab world. It opens the Quran, books and media to you.</p></div>
+    </div>
   </section>
+</div>
 </main>
 
-<footer><p class="foot-row"><span class="foot-item" data-i18n="footer">© 2026 <span class="brand">Asasly</span></span><span class="foot-item long" data-i18n="platform" data-clauses>A gateway to Arabic: its knowledge, history and culture</span><span class="foot-item"><a href="mailto:hello@asasly.com" dir="ltr" translate="no">hello@asasly.com</a></span><span class="foot-item"><a href="https://asasly.com/privacy/" data-i18n="legalPrivacy">Privacy</a></span><span class="foot-item"><a href="https://asasly.com/terms/" data-i18n="legalTerms">Terms</a></span></p></footer>
+<footer>
+  <p class="two" data-own><span data-i18n="platform" data-clauses>A gateway to Arabic: its knowledge, history and culture</span> <span class="links"><a href="https://asasly.com/privacy/#en" data-i18n="legalPrivacy">Privacy</a><a href="https://asasly.com/terms/#en" data-i18n="legalTerms">Terms</a></span></p>
+  <p class="links brand"><span dir="ltr" translate="no">© <span id="year">2026</span> Asasly</span><a href="mailto:hello@asasly.com" dir="ltr" translate="no">hello@asasly.com</a></p>
+  <p class="two" lang="ar" dir="rtl"><span class="ar" lang="ar" dir="rtl" translate="no"><span>بوابة إلى العربية،</span> <span>بعلومها وتاريخها وثقافتها</span></span> <span class="links"><a class="ar" lang="ar" dir="rtl" translate="no" href="https://asasly.com/privacy/#ar">الخصوصية</a><a class="ar" lang="ar" dir="rtl" translate="no" href="https://asasly.com/terms/#ar">الشروط</a></span></p>
+</footer>
 
 <script>
 buildSwitcher();
 buildTheme();
 applyLanguage(initialLanguage());
 showWords();
-if (window.ResizeObserver) document.querySelectorAll(".foot-row").forEach(row => new ResizeObserver(tidyFooter).observe(row));
+document.getElementById("year").textContent = new Date().getFullYear();
 
 // Show the header name only once the big hero name has scrolled out of view
 (function(){
