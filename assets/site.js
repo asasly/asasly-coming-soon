@@ -4,8 +4,11 @@
   const kept = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
   const LOOK = "asasly.theme", LANG = "asasly.lang", quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // An Arab reader, at an address without a language: the page is the same, and its tab, its buttons' names and the ready email are in Arabic
-  if (root.classList.contains("arab")) {
+  // An Arab reader, at an address without a language: the page is the same with its two languages the other way round, and its tab, its buttons' names, the
+  // language marked in the list and the ready email are Arabic
+  const list = $("lang"), arab = root.classList.contains("arab");
+  if (arab) {
+    const [ar, en] = ["ar", "en"].map(l => list.querySelector(`li [hreflang=${l}]`)); ar.setAttribute("aria-current", "page"); en.removeAttribute("aria-current");
     document.title = root.dataset.tab; $("share").dataset.copied = $("share").dataset.copiedAr; if ($("live")) $("live").dataset.title = $("live").dataset.titleAr;
     document.querySelectorAll("[data-ar]").forEach(e => { e.setAttribute("aria-label", e.dataset.ar); if (e.title) e.title = e.dataset.ar; });
     document.querySelectorAll('a[href*="%5Ben%5D"]').forEach(a => { a.href = a.href.replace("%5Ben%5D", "%5Bar%5D"); });
@@ -29,17 +32,15 @@
   addEventListener("storage", e => { if (e.key === LOOK) wear(e.newValue); });
   wear(kept.get(LOOK));
 
-  // The list of languages. What is chosen is remembered. For a phone in Arabic, English is the page as it opens for it, so its Arabic order stays
-  const list = $("lang");
-  if (list) {
-    list.addEventListener("click", e => {
-      const a = e.target.closest("a"); if (!a) return;
-      kept.set(LANG, a.lang === "en" && (navigator.languages || [navigator.language || ""])[0].split("-")[0] === "ar" ? "ar" : a.lang);
-      if (a.pathname === location.pathname) { e.preventDefault(); location.reload(); }
-    });
-    addEventListener("click", e => { if (list.open && !list.contains(e.target)) list.open = false; });
-    addEventListener("keydown", e => { if (e.key === "Escape" && list.open) { list.open = false; list.querySelector("summary").focus(); } });
-  }
+  // The list of languages. What is chosen is remembered. Arabic stands on every page, so it is a choice only where it is the device's language or the page's
+  if (arab || (navigator.languages && navigator.languages[0] || navigator.language || "").split("-")[0] === "ar") list.querySelector("li[hidden]").hidden = false;
+  list.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    kept.set(LANG, a.lang);
+    if (a.pathname === location.pathname) { e.preventDefault(); history.replaceState(null, "", a.href); location.reload(); }   // the same address, in the other order
+  });
+  addEventListener("click", e => { if (list.open && !list.contains(e.target)) list.open = false; });
+  addEventListener("keydown", e => { if (e.key === "Escape" && list.open) { list.open = false; list.querySelector("summary").focus(); } });
 
   // Sharing: the phone's own sheet, or the address copied, with a quiet word beside the button
   const share = $("share");

@@ -1,0 +1,55 @@
+/* A letter's own page (26 Dec 2026): what site.css does not hold. Every letter that is taught is in the lessons' font, as .key has it. */
+/* ḥ ṭ ṣ ḍ ẓ in the names of five letters, which no file of Plex holds: made by make_web_fonts.py */
+@font-face{font-family:'Asasly Dots';font-weight:600;font-display:swap;src:url(/assets/fonts/asasly-dots-600.woff2) format('woff2');unicode-range:U+1E0D, U+1E25, U+1E63, U+1E6D, U+1E93}
+.letters{direction:rtl; display:flex; flex-wrap:wrap; justify-content:center; gap:9px; padding:12px 16px 14px; background:var(--tint); border-bottom:1px solid var(--line)}
+.letters .key{flex:none; width:36px; height:40px; padding-bottom:4px; border-radius:10px; font-size:18px; text-decoration:none; box-shadow:0 3px 0 var(--key-side)}
+.letters .key[aria-current]{color:#fff; background:linear-gradient(#3d8be0,#2467b8); border-color:#1c5599; box-shadow:0 3px 0 #174a86}
+.letter{width:100%; max-width:1180px; margin:0 auto; padding:22px 20px 40px; display:grid; grid-template-columns:400px minmax(0,1fr); gap:22px; text-align:center}
+
+/* a key that is heard: the whole key is the button, and the round mark on it says so */
+.key[data-say]{position:relative; margin:0; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation}
+.key[data-say]:active{transform:translateY(2px)}
+.spk{position:absolute; right:-8px; bottom:-8px; width:32px; height:32px; border-radius:50%; background:var(--blue); color:#fff; display:grid; place-items:center} .spk svg{width:18px; height:18px}
+.on .spk::after{content:""; position:absolute; inset:-3px; border:3px solid var(--accent); border-radius:50%; opacity:.6; animation:heard .7s ease-out infinite}
+@keyframes heard{from{transform:scale(.95); opacity:.7} to{transform:scale(1.35); opacity:0}}
+@media (prefers-reduced-motion:reduce){ .on .spk::after{animation:none} }
+
+.big{display:flex; flex-direction:column; align-items:center; justify-content:center}
+.big .key{width:210px; height:222px; padding:0 0 22px; border-radius:34px; font-size:112px; box-shadow:0 9px 0 var(--key-side),0 28px 40px -18px rgba(18,50,93,.5)}
+.big .spk{right:-20px; bottom:-14px; width:62px; height:62px; box-shadow:0 10px 20px -8px rgba(18,50,93,.7)} .big .spk svg{width:32px; height:32px}
+.big h1{--small:24px; margin-top:26px; font-size:36px; line-height:1.3; white-space:normal} .big h1 .own{font-family:"IBM Plex Sans Arabic","Asasly Dots",var(--own)}
+
+.facts{display:grid; align-content:start; gap:22px} .seen{grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:22px}
+.fact{padding:16px 18px 20px; border:1px solid var(--line); border-radius:24px; background:var(--surface)}
+.fact h2{--small:16px; font-size:22px; line-height:1.4; text-wrap:balance}
+.row{direction:rtl; display:flex; justify-content:center; gap:20px; margin-top:14px}
+.row .key{width:104px; height:100px; padding:0 0 10px; border-radius:20px; font-size:50px}
+.c .key{margin:0 auto} .c b{--small:14px; margin-top:12px; font-size:16.5px; font-weight:600; line-height:1.35}
+.two{gap:14px} .two .c{width:206px}
+/* the hamza joins no letter: what it stands on at the start of a word, in place of shapes, and the alef without it */
+.same{display:flex; align-items:center; gap:7px} .same i{font-style:normal; font-size:26px; font-weight:700; line-height:1; color:var(--text)}
+.equal .key{width:64px; height:68px; font-size:32px} .equal .key:last-child{padding:.12em 0 0}  /* an alef under a hamza and a vowel is tall: it stands lower, so all three keep clear of the key's edges */
+.alef{direction:rtl; display:flex; align-items:center; justify-content:center; gap:22px; margin-top:22px} .alef .key{flex:none; width:64px; height:68px; padding:0 0 7px; border-radius:15px; font-size:32px}
+.alef p{--small:14.5px; font-size:17px; font-weight:600; line-height:1.5}
+.shot{width:226px; margin:14px auto 0; border:1px solid var(--line); border-radius:18px; overflow:hidden} .shot img{width:100%; height:auto}
+/* one picture, for every letter whose writing the app does not teach yet: on a computer it stands beside the rest, and the page is whole in one window */
+.one .seen{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1240px){
+  .one{max-width:1240px; grid-template-columns:330px minmax(0,1fr) 312px} .one .seen{grid-column:auto; align-content:start} .one .shot{width:270px}
+  .one .equal{gap:18px} .one .same{gap:8px} .one .equal .key{width:56px; height:60px; border-radius:13px; font-size:28px} .one .equal .key:first-child{padding-bottom:6px}
+}
+
+@media (max-width:1283px){ .letters{padding-inline:max(16px,calc(50% - 311px))} }  /* two rows of fourteen */
+@media (max-width:1040px){ .letter{grid-template-columns:300px minmax(0,1fr)} .row{gap:14px} .equal{gap:16px} .equal .key{width:54px; height:58px; border-radius:13px; font-size:27px} }
+@media (max-width:860px){
+  .letters{flex-wrap:nowrap; justify-content:flex-start; gap:8px; padding-inline:16px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none} .letters::-webkit-scrollbar{display:none}
+  .letter{display:block; padding:20px 16px 30px}
+  .big .key{width:168px; height:176px; border-radius:28px; font-size:90px} .big h1{--small:20px; margin-top:22px; font-size:30px}
+  .facts{display:block} .fact{margin-top:16px}
+  .row{gap:12px} .row .key{width:100%; height:auto; aspect-ratio:1; border-radius:17px; font-size:40px} .row>.key{flex:0 1 82px}
+  .four{gap:9px} .four .c{flex:0 1 74px} .four .key{aspect-ratio:74/76; font-size:33px} .c b{--small:13px; font-size:15px}
+  .two .c{flex:0 1 156px} .two .key{width:82px}
+  .equal{flex-direction:column; align-items:center; gap:18px} .equal .key{width:82px; height:82px; aspect-ratio:auto; font-size:38px} .same{gap:16px} .same i{font-size:32px}
+  .seen{display:grid; gap:12px} .letter:not(.one) .fact .shot{margin-top:10px} .letter:not(.one) .seen .fact{padding:12px 8px 14px} .letter:not(.one) .seen h2{--small:clamp(13px,3.6vw,14.5px); font-size:min(18px,4.7vw)} .letter:not(.one) .shot{width:100%}
+  .one .shot{width:236px}
+}

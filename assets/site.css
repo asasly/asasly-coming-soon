@@ -1,17 +1,17 @@
-/* The look of the site's pages (25 Dec 2026). The colours follow the app's Navy theme. Every text stands in two languages: .ar, the same for every
-   visitor, and .own, the visitor's. On a computer each has a side of its own; on a phone the visitor's explanation comes before the picture
-   and the Arabic one after it, and for a visitor who reads Arabic (html.arab) the other way round. */
+/* The look of the site's pages (25 Dec 2026). The colours follow the app's Navy theme. Every text stands in two languages, in one element of the class
+   .both: .own, the visitor's, which the page is built on, and under it .ar, the same in Arabic, smaller and quieter: always there, as a help and a
+   translation. For a visitor who reads Arabic (html.arab) the two change places. */
 :root{
-  --navy:#12325D; --blue:#2A74C8; --bg:#F6F9FD; --surface:#fff; --text:#12325D; --text-2:#4F6E92; --line:#C9DCF2; --accent:#2A74C8; --tint:#E6F0FB; --beside:#1F66B8;
-  --hatch:rgba(42,116,200,.12); --wave:rgba(42,116,200,.22); --band:#12325D; --band-2:#C9DDF3; --band-own:#A9D3FB; --frame:#12325D;
+  --navy:#12325D; --blue:#2A74C8; --bg:#F6F9FD; --surface:#fff; --text:#12325D; --text-2:#4F6E92; --line:#C9DCF2; --accent:#2A74C8; --tint:#E6F0FB;
+  --hatch:rgba(42,116,200,.12); --wave:rgba(42,116,200,.22); --band:#12325D; --lead:#12325D; --band-2:#C9DDF3; --frame:#12325D;
   --key-1:#fff; --key-2:#d9e0e9; --key-side:#8593a5; --key-text:#12294a;
   --main:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --own:var(--main);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0F141C; --surface:#18202C; --text:#E8EFF8; --text-2:#A3B6CC; --line:#2E3A4E; --accent:#5AA9F0; --tint:#161E2A; --beside:#6DB4F4;
-    --hatch:rgba(90,169,240,.10); --wave:rgba(90,169,240,.22); --band:#0A1A33; --frame:#33435C;
+    --bg:#0F141C; --surface:#18202C; --text:#E8EFF8; --text-2:#A3B6CC; --line:#2E3A4E; --accent:#5AA9F0; --tint:#161E2A;
+    --hatch:rgba(90,169,240,.10); --wave:rgba(90,169,240,.22); --band:#0A1A33; --lead:#17396B; --frame:#33435C;
     --key-1:#5a6577; --key-2:#3a424f; --key-side:#141a23; --key-text:#f3f6fb; color-scheme:dark;
   }
   :root:not([data-theme="light"]) .day{display:none!important}
@@ -19,8 +19,8 @@
 @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]) .night{display:none!important} }
 :root[data-theme="light"] .night{display:none!important}
 :root[data-theme="dark"]{
-  --bg:#0F141C; --surface:#18202C; --text:#E8EFF8; --text-2:#A3B6CC; --line:#2E3A4E; --accent:#5AA9F0; --tint:#161E2A; --beside:#6DB4F4;
-  --hatch:rgba(90,169,240,.10); --wave:rgba(90,169,240,.22); --band:#0A1A33; --frame:#33435C;
+  --bg:#0F141C; --surface:#18202C; --text:#E8EFF8; --text-2:#A3B6CC; --line:#2E3A4E; --accent:#5AA9F0; --tint:#161E2A;
+  --hatch:rgba(90,169,240,.10); --wave:rgba(90,169,240,.22); --band:#0A1A33; --lead:#17396B; --frame:#33435C;
   --key-1:#5a6577; --key-2:#3a424f; --key-side:#141a23; --key-text:#f3f6fb; color-scheme:dark;
 }
 :root[data-theme="dark"] .day{display:none!important}
@@ -37,6 +37,11 @@ h1,h2,h3,p,ul{margin:0; padding:0} ul{list-style:none} img{display:block} a{colo
 :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px}
 .ar{font-family:var(--main); unicode-bidi:isolate}
 .own{font-family:var(--own); unicode-bidi:isolate}
+/* the pair. Its element says how the first of the two looks, and --small the size of the second */
+.both{display:flex; flex-direction:column}
+.arab .both>.own{order:1}
+:root:not(.arab) .both>.ar,.arab .both>.own{font-size:var(--small,14px); font-weight:400; line-height:1.6; color:var(--text-2)}
+.title{--small:20px; font-weight:600} .arab .title{font-weight:700}
 .whole{white-space:nowrap}
 .clause{display:inline-block}
 .ba{font-family:var(--main); font-weight:700}
@@ -46,9 +51,8 @@ h1,h2,h3,p,ul{margin:0; padding:0} ul{list-style:none} img{display:block} a{colo
 .name{justify-self:start; display:flex; align-items:center; gap:10px; font-weight:600; font-size:23px; text-decoration:none; white-space:nowrap}
 .name img{width:30px; height:30px; border-radius:22%}
 .end{justify-self:end; display:flex; align-items:center; gap:16px}
-.pill,.go{background:var(--blue); color:#fff; border-radius:99px; text-align:center; text-decoration:none; font-weight:600; white-space:nowrap}
-.pill span,.go span{display:block}
-.pill{padding:5px 18px; font-size:13px; line-height:1.25} .pill .ar,.go .ar{font-weight:700}
+.pill,.go{--text-2:#fff; background:var(--blue); color:#fff; border-radius:99px; text-align:center; text-decoration:none; font-weight:600; white-space:nowrap}
+.pill{--small:11.5px; padding:4px 18px 5px; font-size:14px; line-height:1.35}
 .pill:hover,.go:hover{background:#2467B8}
 .name,.pill{transition:opacity .2s,visibility .2s}
 .top .name,.top .pill{opacity:0; visibility:hidden}
@@ -62,7 +66,7 @@ h1,h2,h3,p,ul{margin:0; padding:0} ul{list-style:none} img{display:block} a{colo
 /* the list of languages: it opens and closes, and leads on, without the script too */
 .lang{position:relative; justify-self:center}
 .lang summary{display:flex; align-items:center; gap:8px; padding:6px 14px; border:1px solid var(--line); border-radius:99px; font-size:14.5px; white-space:nowrap; cursor:pointer; list-style:none}
-.lang summary::-webkit-details-marker{display:none}
+.lang summary::-webkit-details-marker{display:none} .lang summary b{font-weight:500} :root:not(.arab) .lang summary [lang="ar"],.arab .lang summary [lang="en"]{display:none}
 .lang summary svg{width:16px; height:16px; flex:none; color:var(--text-2)} .lang summary .chev{width:12px; height:12px; transition:transform .2s} .lang[open] .chev{transform:rotate(180deg)}
 .lang ul{position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); z-index:20; width:min(280px,calc(100vw - 24px)); max-height:min(70vh,520px); overflow-y:auto; padding:6px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 32px rgba(23,40,61,.14)}
 .lang a{display:block; padding:8px 12px; border-radius:10px; line-height:1.45; text-decoration:none}
@@ -78,10 +82,9 @@ h1,h2,h3,p,ul{margin:0; padding:0} ul{list-style:none} img{display:block} a{colo
 .mark{position:relative; height:158px; width:max-content; margin:0 auto 4px} .mark img{height:100%; width:auto}
 .mark .turn{position:absolute; inset:0; opacity:0} .mark.turning .turn{opacity:1} .mark.turning .still{opacity:0} .mark.settle .turn{opacity:0; transition:opacity .3s} .mark.settle .still{opacity:1; transition:opacity .3s}
 h1{font-size:62px; line-height:1.05; font-weight:600; white-space:nowrap}
-.promise.ar{font-size:29px; font-weight:700; line-height:1.5; margin-top:8px}
-.promise.own{font-size:21px; font-weight:600; line-height:1.45; color:var(--beside); text-wrap:balance}
-.go{display:inline-block; margin-top:16px; padding:9px 38px 10px; font-size:18px; line-height:1.35; box-shadow:0 14px 28px -16px rgba(18,50,93,.8)}
-.soon{margin-top:9px; font-size:14.5px; color:var(--text-2)} .soon span{display:block}
+.promise{--small:19px; margin-top:8px; font-size:27px; font-weight:600; line-height:1.4; text-wrap:balance} .arab .promise{font-weight:700}
+.go{--small:14.5px; display:inline-flex; margin-top:16px; padding:8px 38px 9px; font-size:19.5px; line-height:1.4; box-shadow:0 14px 28px -16px rgba(18,50,93,.8)}
+.soon{--small:13px; margin-top:9px; font-size:15px}
 .stage{position:relative; height:100%; display:grid; place-items:center}
 .halo{position:absolute; width:470px; height:470px; border-radius:50%; background:radial-gradient(closest-side,rgba(42,116,200,.26),rgba(42,116,200,0))}
 .phone{position:relative; background:var(--surface); border:7px solid var(--frame); border-radius:34px; overflow:hidden; box-shadow:0 34px 60px -30px rgba(18,50,93,.65)}
@@ -92,80 +95,63 @@ h1{font-size:62px; line-height:1.05; font-weight:600; white-space:nowrap}
 .stage .key{position:absolute; width:74px; height:78px; padding-bottom:6px; font-size:38px}
 .k1{left:22px; top:21%; transform:rotate(-9deg)} .k2{right:20px; top:34%; transform:rotate(7deg)} .k3{left:34px; bottom:17%; transform:rotate(6deg)}
 
-/* the columns keep their sides in every language: Arabic on the right, the visitor's on the left */
-main,footer{direction:ltr}
-/* what is read one after another goes the way the visitor reads */
-[dir="rtl"] .steps,[dir="rtl"] .cards{direction:rtl}
-
-/* 2 to 5: a title and a sentence in each language, and between them what they speak of */
+/* 2 to 5: a title and a sentence, and what they speak of. On a computer they stand beside it, where the reading begins; elsewhere above it */
 .part{position:relative; text-align:center; padding:34px 20px 38px; scroll-margin-top:71px}
-.part h2{line-height:1.35; text-wrap:balance}
-.part h2.ar{font-size:42px; font-weight:700}
-.part h2.own{font-size:25px; font-weight:600; line-height:1.4; color:var(--beside)}
-.say{max-width:62ch; margin:8px auto 0; color:var(--text-2); text-wrap:balance}
-.say.own{font-size:18px} .say.ar{font-size:19px; line-height:1.75}
-@media (max-width:1199px){
-  .pair{display:flex; flex-direction:column; align-items:center}
-  .pair .vis{order:4} .pair .say.own{order:3} .pair .say.ar{order:5; margin-top:18px; color:var(--text)}
-  .arab .pair .say.ar{order:3; margin-top:8px} .arab .pair .say.own{order:5; margin-top:18px}
-}
-@media (min-width:1200px){
-  .pair{display:grid; grid-template-columns:minmax(0,300px) auto minmax(0,300px); grid-template-rows:1fr auto auto 1fr; justify-content:center; column-gap:40px}
-  .pair h2.ar{grid-column:3; grid-row:2; align-self:end; font-size:34px} .pair .say.ar{grid-column:3; grid-row:3; margin-inline:0}
-  .pair h2.own{grid-column:1; grid-row:2; align-self:end; font-size:26px} .pair .say.own{grid-column:1; grid-row:3; margin-inline:0}
-  .pair .vis{grid-column:2; grid-row:1/5; align-self:center}
-}
+.part h2{font-size:38px; line-height:1.3; text-wrap:balance}
+.say{--small:16px; gap:3px; max-width:62ch; margin:12px auto 0; font-size:19px; text-wrap:balance}
+@media (max-width:1199px){ .pair{display:flex; flex-direction:column; align-items:center} }
+@media (min-width:1200px){ .pair{display:grid; grid-template-columns:minmax(0,430px) 788px; justify-content:center; align-items:center; column-gap:56px} .vis{justify-self:center} }
 /* 2: try a letter. The app's own step, in a frame of its own size */
-.try{background:var(--band); color:#fff; padding-block:5px 14px}
-.try h2.own{color:var(--band-own)} .pair.try .say{color:var(--band-2)}
+.try{--text-2:var(--band-2); background:var(--band); color:#fff; padding-block:5px 14px}
 .strip{display:flex; justify-content:center; align-items:center; gap:24px}
 .strip .phone{flex:none; width:180px; height:386px; border:5px solid #fff; border-radius:28px; opacity:.5; box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
-.live{flex:none; position:relative; z-index:2; width:380px; height:580px; border-radius:26px; overflow:hidden; background:var(--surface); box-shadow:0 34px 60px -26px rgba(0,0,0,.75)}
+.live{flex:none; position:relative; z-index:2; width:380px; height:580px; height:clamp(560px,100svh - 79px,580px); border-radius:26px; overflow:hidden; background:var(--surface); box-shadow:0 34px 60px -26px rgba(0,0,0,.75)}
 .live iframe{display:block; width:100%; height:100%; border:0} .live noscript img{width:100%; height:100%; object-fit:cover; object-position:top}
 /* 3: how you learn */
 .steps{display:flex; justify-content:center; gap:22px}
 .step{position:relative; width:172px}
 .pic{height:232px; border:1px solid var(--line); border-radius:24px; overflow:hidden; box-shadow:0 22px 40px -26px rgba(18,50,93,.6)} .pic img{width:100%; height:100%; object-fit:cover; object-position:top}
-.step b{display:block; margin-top:10px; font-size:25px; line-height:1.35} .step span{display:block; font-size:17px; font-weight:600; line-height:1.3; color:var(--beside); text-wrap:balance}
+.step b{--small:16px; margin-top:10px; font-size:20px; font-weight:600; line-height:1.35; text-wrap:balance}
 .step+.step::before{content:""; position:absolute; inset-inline-start:-24px; top:114px; width:26px; height:6px; background:radial-gradient(circle,#2E9E5B 2.6px,transparent 3px) 0 0/10px 6px}
 /* 4: what you learn */
 .what{background:var(--tint); border-block:1px solid var(--line)}
 .wall{direction:rtl; display:grid; grid-template-columns:repeat(7,64px); gap:16px 12px; justify-content:center}
-.wall .key{height:70px; padding-bottom:7px; border-radius:14px; font-size:31px}
+.wall .key{height:70px; padding-bottom:7px; border-radius:14px; font-size:31px; text-decoration:none}
+a.key{transition:transform .12s; -webkit-tap-highlight-color:transparent} a.key:hover{transform:translateY(-3px)} a.key:active{transform:translateY(2px)}
 .wall .key:first-child{color:#fff; background:linear-gradient(#3d8be0,#2467b8); border-color:#1c5599; box-shadow:0 4px 0 #174a86,0 12px 18px -8px rgba(18,50,93,.4)}
-.cap{font-size:18px; font-weight:600} .cap.ar{margin-top:20px; font-weight:700} .cap.own{margin-top:2px; color:var(--beside)}
-/* 5: for whom */
-.who{padding-block:34px 40px}
-.also{margin-top:24px; font-weight:600} .also.ar{font-size:21px; font-weight:700} .also.own{margin-top:0; font-size:18px; color:var(--beside)}
-.cards{display:flex; justify-content:center; gap:26px; margin-top:14px}
-.card{width:330px; display:flex; flex-direction:column; align-items:center; padding:14px 18px 15px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(var(--tint),var(--surface) 70%)}
-.card svg{width:32px; height:32px; color:var(--accent)}
-.card h3{line-height:1.4; text-wrap:balance} .card h3.ar{margin-top:8px; font-size:22px; font-weight:700} .card h3.own{margin-top:2px; font-size:17px; font-weight:600; color:var(--beside)}
-.card p{margin-top:6px; line-height:1.55; text-wrap:balance} .card p.own{font-size:15.5px; color:var(--text-2)} .card p.ar{font-size:16px}
-.arab .card p.ar{order:1} .arab .card p.own{order:2}
-.arab .who{display:flex; flex-direction:column; align-items:center} .arab .who>.say.own{order:1} .arab .who>:is(.also,.cards,.none){order:2}
+.cap{--small:15.5px; margin-top:20px; font-size:19px; font-weight:600}
+.tap{margin-top:8px; font-size:16px}  /* what a tap does, for a finger that sees no key rise */
+/* 5: for whom. The reader the app is made for has the one full card, in the app's navy; the others stand under it, without one */
+.who{padding-block:26px 28px}
+.lead{--text-2:var(--band-2); width:min(1062px,100%); margin:16px auto 0; padding:22px 24px 24px; border-radius:26px; background:var(--lead); color:#fff; box-shadow:0 26px 46px -28px rgba(18,50,93,.75)}
+.lead svg{width:46px; height:46px; margin:0 auto 6px; color:#A9D3FB} .lead h3{font-size:31px; line-height:1.35; text-wrap:balance}
+.also{--small:15px; margin-top:20px; font-size:18.5px; font-weight:600}
+.cards{display:flex; justify-content:center; margin-top:10px}
+.card{flex:0 1 354px; min-width:0; padding:2px 22px} .card+.card{border-inline-start:1px solid var(--line)}
+.card svg{width:24px; height:24px; margin:0 auto; color:var(--accent)}
+.card h3{--small:15px; margin-top:3px; font-size:18.5px; line-height:1.4; text-wrap:balance} .card .say{--small:14px; margin-top:4px; font-size:15.5px; line-height:1.5}
+.none{--small:14px; margin-top:20px; font-size:16px; font-weight:600}
+@media (min-width:1101px){
+  .also,.none{margin-top:17px; flex-direction:row; justify-content:center; align-items:baseline; gap:14px}
+  .lead{display:grid; grid-template-columns:auto auto; justify-content:center; align-items:center; column-gap:44px; padding:20px 24px} .lead svg{grid-row:1/3; width:112px; height:112px; margin:0; stroke-width:.85} .lead .say{margin:8px 0 0}
+}
 /* «About us» */
 .page{min-height:100svh; display:flex; flex-direction:column} .page main{flex:1 0 auto}
 .about{width:100%; max-width:760px; margin:0 auto; padding:30px 18px 40px; display:flex; flex-direction:column; align-items:center; text-align:center}
-.about .seal{width:auto; height:120px; margin-bottom:12px} .about h1{font-size:40px; line-height:1.3; font-weight:700; white-space:normal} .about .title{font-size:22px; font-weight:600; line-height:1.4; color:var(--beside)}
-.about .text{display:flex; flex-direction:column; gap:14px; margin-top:20px; padding:22px 20px 24px; border:1px solid var(--line); border-radius:24px; background:var(--surface)}
-.about .text p{font-size:19px; line-height:1.75; text-wrap:pretty} .about .text .ar{font-size:20px; color:var(--text-2)}
-.arab .about .text .ar{order:-1; color:inherit} .arab .about .text .own{color:var(--text-2)}
-.none{font-size:16px} .none.ar{margin-top:22px; font-weight:700} .none.own{color:var(--text-2)}
+.about .seal{width:auto; height:120px; margin-bottom:12px} .about h1{font-size:40px; line-height:1.3; white-space:normal}
+.story{--small:17px; gap:14px; margin-top:20px; padding:22px 20px 24px; border:1px solid var(--line); border-radius:24px; background:var(--surface); font-size:20px; line-height:1.7; text-wrap:pretty}
 footer{display:flex; justify-content:space-between; gap:24px; padding:17px 38px 19px; border-top:1px solid var(--line); color:var(--text-2); font-size:14px; line-height:1.7}
-footer p{text-align:start} footer a{display:inline-block; padding-block:3px; text-decoration:none} footer a:hover{text-decoration:underline}
-footer nav span+span::before,footer nav a+a::before{content:"·"; margin-inline:.45em; text-decoration:none; display:inline-block}
+footer .both{--small:13px; align-items:flex-start} footer nav.both{align-items:flex-end} footer a{display:inline-block; padding-block:4px; text-decoration:none} footer a:hover{text-decoration:underline}
+footer nav a+a::before{content:"·"; margin-inline:.45em; text-decoration:none; display:inline-block}
 
-/* long words: a little less in the languages that need the room */
-:root[lang="ru"],:root[lang="de"],:root[lang="pt"],:root[lang="ur"]{--long:.94}
-@media (min-width:1200px){ :root:is([lang="ru"],[lang="de"],[lang="pt"],[lang="ur"]) .pair h2.own{font-size:23px} :root:is([lang="ru"],[lang="de"],[lang="pt"],[lang="ur"]) .pair .say.own{font-size:16.5px} }
-:root[lang="ur"] .own{line-height:2.05} :root[lang="ur"] :is(h2,h3,.also,.step span).own{padding-top:.3em} :root[lang="ur"] :is(.promise,.cap,.go span).own{padding-top:.14em}  /* its letters rise high: they touch no line above */
+/* Nastaliq rises high and hangs low: more room about its lines */
+:root[lang="ur"] .own{padding-top:.16em; line-height:2.05}
 
 @media (max-width:1199px){
   .part{padding-inline:16px} .steps{gap:44px} .strip .phone{display:none}
   .try{padding-block:14px 28px} .strip,.steps,.what .vis{margin-top:18px}
 }
-@media (max-width:1100px){ .hero{grid-template-columns:minmax(0,1fr) 380px; gap:10px} h1{font-size:54px} .k1{left:0} .k2{right:0} .k3{left:6px} .cards{flex-wrap:wrap} .steps{gap:26px} }
+@media (max-width:1100px){ .hero{grid-template-columns:minmax(0,1fr) 380px; gap:10px} h1{font-size:54px} .k1{left:0} .k2{right:0} .k3{left:6px} .steps{gap:26px} }
 @media (max-width:860px){
   .bar{height:56px; padding:0 12px; grid-template-columns:auto 1fr auto; gap:10px} html{scroll-padding-top:57px}
   .name span{display:none} .top .name{opacity:1; visibility:visible} .top .pill{display:none}
@@ -174,20 +160,21 @@ footer nav span+span::before,footer nav a+a::before{content:"·"; margin-inline:
   .bar:not(.top) .share,.bar:not(.top) .lang summary b,.bar:not(.top) .lang .chev{display:none} .bar:not(.top) .lang summary{width:32px; height:32px; padding:0; justify-content:center}
   .end{gap:8px} .pill{padding:5px 15px}
   .hero{display:block; height:calc(100svh - 118px); min-height:560px; max-height:900px; padding:10px 16px 0}
-  .mark{height:104px; margin-bottom:2px} h1{font-size:45px} .promise.ar{font-size:23px; margin-top:4px} .promise.own{font-size:18px}
-  .go{margin-top:11px; padding:9px 34px 10px; font-size:17px} .soon{margin-top:6px; font-size:14px}
+  .mark{height:104px; margin-bottom:2px} h1{font-size:45px} .promise{--small:16px; margin-top:4px; font-size:22px; line-height:1.35}
+  .go{--small:13.5px; margin-top:11px; padding:8px 34px 9px; font-size:18px} .soon{margin-top:6px; font-size:14.5px}
   .stage{display:block; height:auto; width:min(370px,100%); margin:14px auto 0} .stage .phone{width:262px; height:560px; margin:0 auto} .halo{left:50%; top:-40px; margin-left:-235px}
   .stage .key{width:60px; height:64px; font-size:31px} .k1{left:-4px; top:40px} .k2{right:-4px; top:96px} .k3{left:-6px; top:176px; bottom:auto}
-  .part{padding-block:30px 34px} .part h2.ar{font-size:33px} .part h2.own{font-size:21px} .say.own{font-size:16.5px} .say.ar{font-size:17px}
-  .try{padding-block:10px 28px} .try h2.ar{font-size:28px} .try h2.own{font-size:18px}
-  .live{width:min(379px,calc(100vw - 32px)); height:620px}
+  .part{padding-block:30px 34px} .part h2{--small:18px; font-size:30px} .say{--small:15px; margin-top:8px; font-size:17px}
+  .try{padding-block:12px 28px} .try h2{font-size:27px}
+  .live{width:min(379px,calc(100vw - 32px)); height:620px; height:clamp(560px,100svh - 60px,620px)}  /* whole under the bar on a shorter phone too; the step itself holds from 560 */
 }
 @media (max-width:800px){ .steps{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 14px; width:100%; max-width:440px; margin-inline:auto} .step{width:auto} .pic{height:auto; aspect-ratio:3/4} .step+.step::before{display:none} }
 @media (max-width:760px){
   .wall{grid-template-columns:repeat(7,minmax(0,44px)); gap:13px 9px} .wall .key{height:50px; border-radius:11px; font-size:23px} .cap{font-size:17px}
-  .cards{flex-direction:column; align-items:center; gap:14px} .card{width:100%; max-width:440px}
-  footer{display:block; text-align:center; line-height:2; padding-inline:16px} footer p{text-align:center}
+  .lead{padding:20px 18px 22px} .lead h3{--small:18px; font-size:25px}
+  .cards{flex-direction:column; align-items:center} .card{flex:none; width:100%; max-width:440px; padding:14px 8px} .card+.card{border-inline-start:0; border-top:1px solid var(--line)}
+  footer{display:block; text-align:center; line-height:2; padding-inline:16px} footer>*+*{margin-top:5px} footer .both,footer nav.both{align-items:center}
 }
-@media (max-width:400px){ .bar{gap:8px} .end{gap:6px} .theme button{width:26px} .pill{padding-inline:11px; font-size:12px} .pill .own{font-size:11.5px} }
-@media (max-width:359px){ .share,.bar:not(.top) .theme{display:none} h1{font-size:40px} .promise.ar{font-size:20px} .wall{gap:10px 6px} }
+@media (max-width:400px){ .bar{gap:8px} .end{gap:6px} .theme button{width:26px} .pill{--small:11px; padding-inline:11px; font-size:12.5px} }
+@media (max-width:359px){ .share,.bar:not(.top) .theme{display:none} h1{font-size:40px} .promise{font-size:20px} .wall{gap:10px 6px} }
 @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }

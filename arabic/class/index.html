@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Asasly">
 <meta property="og:title" content="Asasly Arabic">
 <meta property="og:description" content="Your teacher’s lessons are waiting for you">
-<meta property="og:image" content="https://asasly.com/arabic/og-asasly-arabic.jpg?v=23">
+<meta property="og:image" content="https://asasly.com/arabic/og-asasly-arabic.jpg?v=24">
 <script>
 // The list: the product's letter, "1" or "2" for the way it is written ("2" is for a list of a later curriculum), then letters, digits, "-" and "_" alone (07c in the app). None: the home page
 const LIST = (/[#?&]f=([a-z][12][\w-]{1,4000})(?![^&])/.exec(location.href) || [])[1];
@@ -24,10 +24,11 @@ try { const t = localStorage.getItem("asasly.theme"); if (t === "light" || t ===
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="stylesheet" href="/assets/fonts.css?v=ea181f207a">
 <style>
-/* The home page's colours, fonts and button, in one column: the Arabic first and the visitor's language under it, everywhere */
+/* The home page's colours, fonts and button, in one column. As there, each text is a pair: the visitor's language, and under it, smaller, the same in Arabic;
+   for whoever reads the site in Arabic (html.arab) the two change places */
 :root{
   --blue:#2A74C8; --bg:#F6F9FD; --surface:#FFFFFF; --text:#12325D; --text-2:#4F6E92;
-  --line:#C9DCF2; --accent:#2A74C8; --card-tint:#E6F0FB; --beside:#1F66B8;
+  --line:#C9DCF2; --accent:#2A74C8; --card-tint:#E6F0FB;
   --ring:rgba(42,116,200,.26); --hatch:rgba(42,116,200,.12); --wave:rgba(42,116,200,.22);
   --font-main:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:var(--font-main); color-scheme:light;
@@ -35,13 +36,13 @@ try { const t = localStorage.getItem("asasly.theme"); if (t === "light" || t ===
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0F141C; --surface:#18202C; --text:#E8EFF8; --text-2:#A3B6CC;
-    --line:#2E3A4E; --accent:#5AA9F0; --card-tint:#1D2736; --beside:#6DB4F4;
+    --line:#2E3A4E; --accent:#5AA9F0; --card-tint:#1D2736;
     --ring:rgba(90,169,240,.22); --hatch:rgba(90,169,240,.10); --wave:rgba(90,169,240,.22); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0F141C; --surface:#18202C; --text:#E8EFF8; --text-2:#A3B6CC;
-  --line:#2E3A4E; --accent:#5AA9F0; --card-tint:#1D2736; --beside:#6DB4F4;
+  --line:#2E3A4E; --accent:#5AA9F0; --card-tint:#1D2736;
   --ring:rgba(90,169,240,.22); --hatch:rgba(90,169,240,.10); --wave:rgba(90,169,240,.22); color-scheme:dark;
 }
 :root[lang="hi"]{--font-body:"IBM Plex Sans Devanagari",var(--font-main)}
@@ -56,36 +57,32 @@ a{color:inherit}
 .brand, .ar{font-family:var(--font-main)}
 .brand{unicode-bidi:isolate}
 h1, h2, p{margin:0; text-wrap:balance}
-h1 > span, h2 > span, p > span, .go > span{display:block}
+.both{display:flex; flex-direction:column}
+.arab .both > [data-t]{order:1}
+:root:not(.arab) .both > .ar, .arab .both > [data-t]{font-size:var(--small, 14.5px); font-weight:400; line-height:1.6; color:var(--text-2)}
 main{position:relative; flex:1 0 auto; width:100%; max-width:440px; display:flex; flex-direction:column; justify-content:center; padding:10px 0 12px}
 .name{display:flex; direction:ltr; align-items:center; align-self:center; gap:4px; text-decoration:none; font-weight:600; font-size:28px; line-height:1.15; white-space:nowrap}
 .name img{width:68px; height:68px}
 .card{margin-top:10px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(to bottom, var(--card-tint), var(--surface) 45%); padding:20px 18px 22px}
 .board{display:block; width:74px; height:74px; margin:0 auto 6px; color:var(--accent)}
-h1{font-size:25px; font-weight:700; line-height:1.4}
-h1 [data-t]{margin-top:2px; font-size:clamp(15px, 4.25vw, 18px); font-weight:600; line-height:1.45; color:var(--beside)}
-.go{display:block; width:fit-content; min-width:min(250px, 100%); margin:16px auto 0; padding:11px 30px; border:2px solid var(--blue); border-radius:999px; background:var(--blue); color:#fff; font-size:18px; line-height:1.4; text-decoration:none;
+h1{--small:17px; font-size:25px; font-weight:600; line-height:1.35} .arab h1{font-weight:700}
+.go{--text-2:#fff; width:fit-content; min-width:min(250px, 100%); margin:16px auto 0; padding:9px 30px 10px; border:2px solid var(--blue); border-radius:999px; background:var(--blue); color:#fff; font-size:18.5px; font-weight:600; line-height:1.4; text-decoration:none;
   box-shadow:0 12px 26px -16px rgba(23,40,61,.7)}
-.go .ar{font-weight:700}
-.go [data-t]{font-size:.84em; font-weight:600; line-height:1.35}
 .go:hover{filter:brightness(1.08)}
 .go:focus-visible{border-radius:999px}
 .none{margin-top:20px; padding-top:18px; border-top:1px solid var(--line)}
 h2{font-size:18px; font-weight:600; line-height:1.45}
-h2 [data-t]{font-size:15.5px; font-weight:600; color:var(--beside)}
 .none .go{margin-top:12px}
-.none p{margin-top:12px; font-size:15px; color:var(--text-2)}
-.none p [data-t]{font-size:14px; line-height:1.55}
+.none p{--small:14px; margin-top:12px; font-size:15.5px; line-height:1.5}
 /* with the button that opens the app, the way to get the app comes second, and the stores' line is left out; without it, it is the page's one button */
-.can .none .go{background:transparent; color:var(--accent); border-color:var(--accent); box-shadow:none; font-size:16px; padding-block:8px}
+.can .none .go{--text-2:var(--accent); --small:13.5px; background:transparent; color:var(--accent); border-color:var(--accent); box-shadow:none; font-size:16.5px; padding-block:7px 8px}
 .can .soon, html:not(.can) #open{display:none}
-footer{position:relative; padding:0 0 12px; color:var(--text-2); font-size:13.5px}
-footer p{display:flex; flex-wrap:wrap; direction:rtl; justify-content:center; align-items:center; column-gap:.55em}
+footer{position:relative; padding:0 0 12px; color:var(--text-2); font-size:14px}
+footer .both{--small:13px; flex-direction:row; justify-content:center; align-items:center; gap:.9em}
 footer a{text-decoration:none; padding-block:6px} footer a:hover{color:var(--text); text-decoration:underline}
 .wave{position:absolute; bottom:0; left:0; width:100%; height:120px; pointer-events:none; -webkit-mask-image:linear-gradient(to bottom, transparent, #000 55%); mask-image:linear-gradient(to bottom, transparent, #000 55%)}
 /* Nastaliq hangs below its line and rises above it */
-:root[lang="ur"] [data-t]{line-height:2.05}
-:root[lang="ur"] .go [data-t]{line-height:1.8; padding-bottom:.3em}
+:root[lang="ur"] [data-t]{line-height:2.05} :root[lang="ur"] h1{font-size:22px}
 </style>
 </head>
 <body>
@@ -103,29 +100,29 @@ footer a{text-decoration:none; padding-block:6px} footer a:hover{color:var(--tex
   <a class="name" href="/"><img alt="" width="68" height="68" src="/assets/img/class-mark.webp"><span class="brand" dir="ltr" translate="no">Asasly Arabic</span></a>
   <section class="card">
     <svg class="board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="3.2" width="18.8" height="12.6" rx="1.7"/><path d="M12 15.8v1.8"/><path d="M12 17.6l-4 3.4"/><path d="M12 17.6l4 3.4"/><text x="12" y="10.4" text-anchor="middle" font-weight="700" font-size="9.5" fill="currentColor" stroke="none" style="font-family:var(--font-main)">ب</text></svg>
-    <h1><span class="ar" lang="ar" dir="rtl" translate="no">دروس معلّمك في انتظارك</span> <span data-t="title">Your teacher’s lessons are waiting for you</span></h1>
-    <a class="go" id="open"><span class="ar" lang="ar" dir="rtl" translate="no">افتح التطبيق</span> <span data-t="open">Open the app</span></a>
+    <h1 class="both"><span data-t="title">Your teacher’s lessons are waiting for you</span> <span class="ar" lang="ar" dir="rtl" translate="no">دروس معلّمك في انتظارك</span></h1>
+    <a class="both go" id="open"><span data-t="open">Open the app</span> <span class="ar" lang="ar" dir="rtl" translate="no">افتح التطبيق</span></a>
     <div class="none">
-      <h2><span class="ar" lang="ar" dir="rtl" translate="no">ليس عندك التطبيق بعد؟</span> <span data-t="none">Don’t have the app yet?</span></h2>
-      <a class="go" id="early" href="mailto:hello@asasly.com?subject=Asasly%20Arabic%20early%20access%20%5Ben%5D"><span class="ar" lang="ar" dir="rtl" translate="no">أريد التجربة المبكرة</span> <span data-t="early">Get early access</span></a>
-      <p class="soon"><span class="ar" lang="ar" dir="rtl" translate="no">قريبًا على ⁨Google Play⁩</span> <span data-t="soon">Coming soon to Google Play</span></p>
-      <p><span class="ar" lang="ar" dir="rtl" translate="no">وبعد تثبيته، وجّه كاميرا هاتفك إلى الرمز مرة أخرى.</span> <span data-t="again">Once it is installed, point your phone’s camera at the code again.</span></p>
+      <h2 class="both"><span data-t="none">Don’t have the app yet?</span> <span class="ar" lang="ar" dir="rtl" translate="no">ليس عندك التطبيق بعد؟</span></h2>
+      <a class="both go" id="early" href="mailto:hello@asasly.com?subject=Asasly%20Arabic%20early%20access%20%5Ben%5D"><span data-t="early">Get early access</span> <span class="ar" lang="ar" dir="rtl" translate="no">أريد التجربة المبكرة</span></a>
+      <p class="both soon"><span data-t="soon">Coming soon to Google Play</span> <span class="ar" lang="ar" dir="rtl" translate="no">قريبًا على ⁨Google Play⁩</span></p>
+      <p class="both"><span data-t="again">Once it is installed, point your phone’s camera at the code again.</span> <span class="ar" lang="ar" dir="rtl" translate="no">وبعد تثبيته، وجّه كاميرا هاتفك إلى الرمز مرة أخرى.</span></p>
     </div>
   </section>
 </main>
 <footer>
-  <p><a class="ar" lang="ar" dir="rtl" translate="no" href="/privacy/#ar">الخصوصية</a><span aria-hidden="true">·</span><a data-t="legalPrivacy" id="legal" href="/privacy/#en">Privacy</a></p>
+  <p class="both"><a data-t="legalPrivacy" id="legal" href="/privacy/#en">Privacy</a><a class="ar" lang="ar" dir="rtl" translate="no" href="/privacy/#ar">الخصوصية</a></p>
 </footer>
 <script>
 const TEXTS = {"en": {"title": "Your teacher’s lessons are waiting for you", "open": "Open the app", "none": "Don’t have the app yet?", "again": "Once it is installed, point your phone’s camera at the code again.", "early": "Get early access", "soon": "Coming soon to Google Play", "legalPrivacy": "Privacy"}, "fr": {"title": "Les leçons de votre professeur vous attendent", "open": "Ouvrir l’application", "none": "Vous n’avez pas encore l’application ?", "again": "Une fois l’application installée, dirigez de nouveau l’appareil photo de votre téléphone vers le code.", "early": "Obtenir l’accès anticipé", "soon": "Bientôt sur Google Play", "legalPrivacy": "Confidentialité"}, "es": {"title": "Las lecciones de tu profesor te esperan", "open": "Abrir la aplicación", "none": "¿Aún no tienes la aplicación?", "again": "Cuando la tengas instalada, vuelve a apuntar la cámara del teléfono al código.", "early": "Consigue acceso anticipado", "soon": "Próximamente en Google Play", "legalPrivacy": "Privacidad"}, "id": {"title": "Pelajaran dari guru Anda sudah menunggu", "open": "Buka aplikasi", "none": "Belum punya aplikasinya?", "again": "Setelah terpasang, arahkan lagi kamera ponsel Anda ke kode itu.", "early": "Dapatkan akses awal", "soon": "Segera hadir di Google Play", "legalPrivacy": "Privasi"}, "ur": {"title": "آپ کے استاد کے اسباق آپ کے منتظر ہیں", "open": "ایپ کھولیں", "none": "ایپ ابھی آپ کے پاس نہیں؟", "again": "انسٹال ہونے کے بعد اپنے فون کا کیمرا دوبارہ کوڈ کی طرف کریں۔", "early": "ابتدائی رسائی حاصل کریں", "soon": "جلد ہی Google Play پر", "legalPrivacy": "رازداری"}, "tr": {"title": "Öğretmeninizin dersleri sizi bekliyor", "open": "Uygulamayı açın", "none": "Uygulama henüz sizde yok mu?", "again": "Yükledikten sonra telefonunuzun kamerasını yeniden koda doğrultun.", "early": "Erken erişim alın", "soon": "Yakında Google Play’de", "legalPrivacy": "Gizlilik"}, "fa": {"title": "درس‌های معلم شما در انتظار شماست", "open": "اپلیکیشن را باز کنید", "none": "هنوز اپلیکیشن را ندارید؟", "again": "پس از نصب، دوربین تلفن خود را دوباره رو به کد بگیرید.", "early": "دسترسی زودهنگام بگیرید", "soon": "به‌زودی در Google Play", "legalPrivacy": "حریم خصوصی"}, "bn": {"title": "আপনার শিক্ষকের পাঠগুলো আপনার অপেক্ষায় আছে", "open": "অ্যাপটি খুলুন", "none": "অ্যাপটি এখনো আপনার কাছে নেই?", "again": "ইনস্টল হয়ে গেলে ফোনের ক্যামেরা আবার কোডটির দিকে ধরুন।", "early": "আগাম অ্যাক্সেস নিন", "soon": "শীঘ্রই Google Play-তে", "legalPrivacy": "গোপনীয়তা"}, "hi": {"title": "आपके शिक्षक के पाठ आपकी प्रतीक्षा में हैं", "open": "ऐप खोलें", "none": "ऐप अभी आपके पास नहीं है?", "again": "इंस्टॉल होने के बाद अपने फ़ोन का कैमरा फिर से कोड की ओर करें।", "early": "शुरुआती पहुँच पाएँ", "soon": "जल्द ही Google Play पर", "legalPrivacy": "गोपनीयता"}, "pt": {"title": "As lições do seu professor estão à sua espera", "open": "Abrir o aplicativo", "none": "Ainda não tem o aplicativo?", "again": "Depois de o instalar, aponte novamente a câmera do telefone para o código.", "early": "Obter acesso antecipado", "soon": "Em breve no Google Play", "legalPrivacy": "Privacidade"}, "de": {"title": "Die Lektionen Ihrer Lehrkraft warten auf Sie", "open": "App öffnen", "none": "Sie haben die App noch nicht?", "again": "Richten Sie nach der Installation die Kamera Ihres Telefons noch einmal auf den Code.", "early": "Frühzugang erhalten", "soon": "Bald bei Google Play", "legalPrivacy": "Datenschutz"}, "ru": {"title": "Уроки вашего учителя ждут вас", "open": "Открыть приложение", "none": "Ещё нет приложения?", "again": "После установки снова наведите камеру телефона на код.", "early": "Получить ранний доступ", "soon": "Скоро в Google Play", "legalPrivacy": "Конфиденциальность"}, "zh": {"title": "老师为你准备的课程正在等你", "open": "打开应用", "none": "还没有这个应用？", "again": "安装后，请再次用手机摄像头对准二维码。", "early": "获取抢先体验", "soon": "即将登陆 Google Play", "legalPrivacy": "隐私"}};
 const RTL = ["ar", "fa", "ur"];
 {
   // the visitor's language, found as the home page finds it: what they chose there, else the first of the phone's languages the site has, Arabic only
-  // when it comes first. Beside the Arabic stands English for whoever reads the site in Arabic
+  // when it comes first. For whoever reads the site in Arabic the Arabic comes first, and English under it
   let saved = null; try { saved = localStorage.getItem("asasly.lang"); } catch (e) {}
   const listed = c => c === "ar" || c in TEXTS, own = [...(navigator.languages || []), navigator.language || ""].map(l => l.split("-")[0]);
-  const code = listed(saved) ? saved : own.find((c, i) => listed(c) && (c !== "ar" || i === 0)) || "en", lang = code === "ar" ? "en" : code;
-  document.documentElement.lang = lang;
+  const root = document.documentElement, code = listed(saved) ? saved : own.find((c, i) => listed(c) && (c !== "ar" || i === 0)) || "en", lang = code === "ar" ? "en" : code;
+  root.lang = code; root.dir = RTL.includes(code) ? "rtl" : "ltr"; if (code === "ar") root.className = "arab";
   document.querySelectorAll("[data-t]").forEach(el => { el.lang = lang; el.dir = RTL.includes(lang) ? "rtl" : "ltr"; el.textContent = TEXTS[lang][el.dataset.t]; });
   // the ready email names the visitor's language, as the home page's does: "ar" for whoever reads the site in Arabic
   document.getElementById("early").href = "mailto:hello@asasly.com?subject=" + encodeURIComponent("Asasly Arabic early access [" + code + "]");
@@ -134,7 +131,7 @@ const RTL = ["ar", "fa", "ur"];
   const here = "https://asasly.com/arabic/class/";
   if (LIST && /Android/i.test(navigator.userAgent) && !/[?&]app=none\b/.test(location.search)) {
     document.getElementById("open").href = "intent://asasly.com/arabic/class/?f=" + LIST + "#Intent;scheme=https;package=com.asasly.arabic.language;S.browser_fallback_url=" + encodeURIComponent(here + "?app=none#f=" + LIST) + ";end";
-    document.documentElement.classList.add("can");
+    root.classList.add("can");
   }
   addEventListener("hashchange", () => location.reload());
 }

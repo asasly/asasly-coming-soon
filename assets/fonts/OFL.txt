@@ -1,4 +1,4 @@
-ibm-plex-sans-arabic, ibm-plex-sans-arabic, ibm-plex-sans-arabic, ibm-plex-sans, ibm-plex-sans, ibm-plex-sans-devanagari
+ibm-plex-sans-arabic, ibm-plex-sans-arabic, ibm-plex-sans-arabic, ibm-plex-sans, ibm-plex-sans, ibm-plex-sans-devanagari, asasly-dots (made of ibm-plex-sans-arabic and the dot below of ibm-plex-sans)
 
 Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 
