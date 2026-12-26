@@ -15,14 +15,22 @@
 .slides .phone{border-width:calc(6*var(--u)); border-radius:calc(29*var(--u))} .slides .stage .phone{width:calc(189*var(--u)); height:calc(404*var(--u))}
 .slides .stage .key{width:calc(64*var(--u)); height:calc(68*var(--u)); padding-bottom:calc(5*var(--u)); border-radius:calc(14*var(--u)); font-size:calc(33*var(--u))}
 .slides .k1{left:calc(32*var(--u))} .slides .k2{right:calc(30*var(--u))} .slides .k3{left:calc(44*var(--u))}
-.slides .down{position:absolute; bottom:calc(8*var(--u)); left:calc(50% - 14px); display:block; width:28px; height:28px; color:var(--accent)}  /* there is more below */
+/* there is more below: the first slide names the next one, and dots at the side say where one is and how many are left; site.js writes them, from the slides' own titles. Their
+   blue is seen on the light grounds, on the navy one and by night */
+.slides .words{padding-bottom:calc(22*var(--u))}
+.slides .down{--small:max(13px,12.5*var(--u)); position:absolute; bottom:calc(8*var(--u)); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:calc(10*var(--u)); padding:calc(3*var(--u)) calc(16*var(--u)) calc(4*var(--u)) calc(20*var(--u)); border:1px solid var(--line); border-radius:99px; background:var(--surface); color:var(--text); font-size:max(14px,14*var(--u)); font-weight:600; line-height:1.4; text-decoration:none; white-space:nowrap}
+.slides .down:hover{border-color:var(--accent)} .slides .down svg{flex:none; width:calc(22*var(--u)); height:calc(22*var(--u)); color:var(--accent)} .slides[dir="rtl"] .down{padding-inline:calc(20*var(--u)) calc(16*var(--u))}
+.slides .dots{position:fixed; z-index:15; top:calc(50% + 36px); inset-inline-end:0; transform:translateY(-50%); display:grid}
+.slides .dots a{position:relative; display:grid; place-items:center; width:24px; height:30px; color:var(--text); text-decoration:none} .slides .dots a::before{content:""; width:8px; height:8px; border-radius:8px; background:#4A86C8; transition:height .25s} .slides .dots a[aria-current]::before{height:26px}
+.slides .dots a>span{--small:13px; position:absolute; inset-inline-end:100%; padding:5px 14px 6px; border:1px solid var(--line); border-radius:14px; background:var(--surface); font-size:14.5px; font-weight:600; line-height:1.4; text-align:center; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .15s} .slides .dots a:is(:hover,:focus-visible)>span{opacity:1}
 .slides .pair{display:grid; grid-template-columns:calc(370*var(--u)) calc(800*var(--u)); justify-content:center; align-items:center; column-gap:calc(50*var(--u))} .slides .vis{justify-self:center; margin-top:0}
 .slides .part h2{--small:calc(19*var(--u)); font-size:calc(36*var(--u))}
 .slides .text .say{--small:max(13px,15.5*var(--u)); margin-top:calc(12*var(--u)); font-size:calc(18.5*var(--u))}
+.slides .kinds{gap:calc(10*var(--u)); margin-top:calc(20*var(--u))} .slides .kinds button{--small:max(13px,14*var(--u)); min-width:calc(104*var(--u)); padding:calc(7*var(--u)) calc(18*var(--u)); border-radius:calc(16*var(--u)); font-size:calc(18*var(--u))}
 .slides .strip{gap:calc(28*var(--u))} .slides .strip .phone{display:block; width:calc(166*var(--u)); height:calc(356*var(--u)); border-width:calc(4.5*var(--u))}
 .slides .live{width:calc(280.4*var(--u)); height:calc(428*var(--u)); border-radius:calc(21*var(--u))}  /* 380 by 580, the step's own size, made smaller or larger */
 .slides .live iframe{position:absolute; top:0; left:0; width:380px; height:580px; transform-origin:0 0; scale:tan(atan2(428*var(--u),580px))}
-.slides .steps{gap:calc(24*var(--u))} .slides .step{width:calc(182*var(--u))} .slides .pic{height:calc(245*var(--u)); border-radius:calc(24*var(--u))}
+.slides .steps{gap:calc(24*var(--u))} .slides .step{width:calc(179*var(--u))} .slides .pic{height:calc(245*var(--u)); border-radius:calc(24*var(--u))}
 .slides .step b{--small:calc(16*var(--u)); margin-top:calc(12*var(--u)); font-size:calc(20*var(--u))}
 .slides .step+.step::before{inset-inline-start:calc(-25*var(--u)); top:calc(120*var(--u)); width:calc(26*var(--u)); height:calc(6*var(--u)); background:radial-gradient(circle,#2E9E5B calc(2.6*var(--u)),transparent calc(3*var(--u))) 0 0/calc(10*var(--u)) calc(6*var(--u))}
 .slides .wall{grid-template-columns:repeat(7,calc(63*var(--u))); gap:calc(15*var(--u)) calc(12*var(--u))}
@@ -44,7 +52,7 @@
 .slides footer{height:64px; align-items:center; padding-block:0; line-height:1.5}
 /* Urdu's lines are the tallest, and the German of the last slide the longest; Arabic stands alone, and larger */
 .slides[lang="ur"]{--fit:.93} .slides[lang="ur"] .who .own{padding-top:.1em; line-height:1.8} .slides[lang="ur"] footer .own{padding-top:0; line-height:1.7} .slides[lang="ur"] .card{padding-block:calc(6*var(--u)) calc(8*var(--u))}
-.slides[lang="de"]{--fit:.95} .slides[lang="de"] .card{padding-block:calc(8*var(--u)) calc(9*var(--u))} .slides[lang="ur"] .go{padding-block:calc(11*var(--u)) calc(4*var(--u))}
+.slides[lang="de"]{--fit:.95} .slides[lang="de"] .words{padding-bottom:calc(32*var(--u))} .slides[lang="de"] .card{padding-block:calc(8*var(--u)) calc(9*var(--u))} .slides[lang="ur"] .go{padding-block:calc(11*var(--u)) calc(4*var(--u))}
 .slides[lang="ar"] .promise{margin-top:calc(9*var(--u)); font-size:calc(31*var(--u))} .slides[lang="ar"] .text .say{font-size:calc(20*var(--u))}
 .slides[lang="ar"] .go{margin-top:calc(18*var(--u)); padding:calc(9*var(--u)) calc(40*var(--u)) calc(11*var(--u)); font-size:calc(20*var(--u))} .slides[lang="ar"] .soon{margin-top:calc(11*var(--u)); font-size:calc(16*var(--u))}
 .slides[lang="ar"] .who h2{font-size:calc(36*var(--u))} .slides[lang="ar"] .lead h3{font-size:calc(28*var(--u))} .slides[lang="ar"] .lead .say{font-size:calc(19*var(--u))} .slides[lang="ar"] .card h3{font-size:calc(20.5*var(--u))} .slides[lang="ar"] .card .say{font-size:calc(17*var(--u))}

@@ -60,11 +60,18 @@
 
   // On a computer the home page is a row of slides (slides.css). One turn of a mouse's wheel, over the live step too, takes it one slide on, and a gentle push
   // of a touchpad goes on to the slide it set out for: the browser by itself brings both back to where they began. The keys and a finger are the browser's own
-  let last = -1e3, moved = -1e3, goal = 0, was = 0, far = 0, rest = 0, mouse = false;
+  let last = -1e3, moved = -1e3, goal = 0, was = 0, far = 0, rest = 0, mouse = false, rise = null;
   const parts = document.querySelectorAll("main>section"), many = y => y / (innerHeight - bar.offsetHeight);
   const here = () => performance.now() - moved < 500 ? goal : Math.round(many(scrollY));
   const large = () => !!window.visualViewport && visualViewport.scale > 1.01;   // made larger with two fingers, a slide is read where it is left: neither the wheel nor the snapping moves it
-  const go = n => { moved = performance.now(); goal = Math.max(0, Math.min(parts.length - 1, n)); parts[goal].scrollIntoView(); };
+  const risen = () => !!rise && /running|paused/.test(rise.playState);   // the look at the next slide, below
+  const go = n => {
+    if (risen()) {   // it is under way: it becomes a part of the road, so that nothing jumps and the page ends where it should
+      const by = -new DOMMatrix(getComputedStyle(parts[0].parentElement).transform).f; rise.cancel();
+      root.style.scrollSnapType = "none"; scrollTo({ top: scrollY + by, behavior: "instant" }); clearTimeout(rest); rest = setTimeout(() => root.style.scrollSnapType = "", 900);
+    }
+    moved = performance.now(); goal = Math.max(0, Math.min(parts.length - 1, n)); scrollTo(0, goal * parts[0].getBoundingClientRect().height);
+  };
   const turn = e => {
     const lines = e.deltaMode > 0;   // asked before the size, or Firefox counts its turns in dots
     if (e.ctrlKey || e.shiftKey || !e.deltaY || large() || e.target.closest(".lang") || !getComputedStyle(root).getPropertyValue("--one")) return;
@@ -80,15 +87,56 @@
   const slides = root.classList.contains("slides"); if (slides) { addEventListener("wheel", turn, { passive: false }); root.classList.add("on"); }   // on: the page now rests on its slides
   if (slides && window.visualViewport) visualViewport.addEventListener("resize", () => { clearTimeout(rest); root.style.scrollSnapType = large() ? "none" : ""; });
 
-  // The app's own step: asked for when the visitor comes near it, never before
-  const live = $("live");
+  // Whoever opens such a page learns that there is more below. Dots at its side, one for each slide, say where one is and open the others. And while the first is left
+  // alone the page rises a little, shows the head of the next one and goes back: after three seconds, once more after nine, and never again once anything is touched
+  if (slides && parts.length > 1) {
+    const dots = document.createElement("nav"); dots.className = "dots"; dots.setAttribute("aria-label", document.querySelector("h1").textContent);
+    dots.append(...[...parts].map(p => {
+      const a = document.createElement("a"), name = document.createElement("span"), title = p.querySelector("h1,h2");
+      a.href = "#" + p.id; name.className = title.className; name.innerHTML = title.innerHTML; a.append(name); return a;
+    }));
+    parts[0].parentElement.after(dots);
+    const at = () => { const n = here(); [...dots.children].forEach((a, i) => i === n ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); };
+    addEventListener("scroll", at, { passive: true }); at();
+    addEventListener("click", e => {
+      const a = e.target.closest(".down,.dots a"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); go([...parts].findIndex(p => a.hash === "#" + p.id)); at();
+    });
+    let times = quiet ? 2 : 0, soon;
+    const still = () => { clearTimeout(soon); if (times < 2) soon = setTimeout(show, times ? 9000 : 3000); };
+    const show = () => {
+      if (document.hidden || large() || !getComputedStyle(root).getPropertyValue("--one")) return;
+      if (document.querySelector(".turning")) return still();
+      times++; const up = { transform: "translateY(" + -.17 * parts[0].offsetHeight + "px)" }, easing = "cubic-bezier(.45,0,.2,1)";
+      rise = parts[0].parentElement.animate([{ transform: "none", easing }, { ...up, offset: .36 }, { ...up, offset: .62, easing }, { transform: "none" }], 2400);
+      rise.onfinish = () => { if (scrollY) { root.style.scrollSnapType = "none"; requestAnimationFrame(() => root.style.scrollSnapType = ""); } still(); };   // where a finger moved the page meanwhile, it rests on a slide again
+    };
+    const touched = e => {
+      times = 2; clearTimeout(soon); if (!risen()) return;
+      if (e.type === "keydown") rise.cancel();
+      else if (e.type === "pointerdown") { rise.pause(); ["pointerup", "pointercancel"].forEach(t => addEventListener(t, () => setTimeout(() => risen() && rise.play()), { once: true })); }   // what is pressed stays under the hand
+      else rise.updatePlaybackRate(rise.currentTime < 1200 ? -3 : 3);
+    };
+    ["wheel", "pointerdown", "keydown", "scroll"].forEach(t => addEventListener(t, touched, { passive: true, capture: true }));
+    addEventListener("pointermove", still, { passive: true });
+    if (document.readyState === "complete") still(); else addEventListener("load", still);
+  }
+
+  // The app's own step: asked for when the visitor comes near it, never before; and where there are several, another when its kind is chosen
+  const live = $("live"), kinds = $("kinds"), all = kinds ? [...kinds.children] : [];
   if (live) {
-    const near = new IntersectionObserver(seen => {
-      if (!seen.some(e => e.isIntersecting)) return;
-      near.disconnect(); step = document.createElement("iframe"); step.title = live.dataset.title; step.src = "/try/ba/" + (night() ? "#night" : ""); live.replaceChildren(step);
-      if (slides) step.addEventListener("load", () => step.contentWindow.addEventListener("wheel", turn, { passive: false }));
-    }, { rootMargin: "600px" });
+    const near = new IntersectionObserver(seen => { if (seen.some(e => e.isIntersecting)) open(live.dataset.try); }, { rootMargin: "600px" });
+    const open = at => {
+      near.disconnect(); const f = step = document.createElement("iframe"); f.title = live.dataset.title; f.src = "/try/" + at + "/" + (night() ? "#night" : ""); live.replaceChildren(f);
+      if (slides) f.addEventListener("load", () => f.contentWindow.addEventListener("wheel", turn, { passive: false }));
+    };
     near.observe(live);
+    if (kinds) kinds.hidden = false;
+    addEventListener("message", e => {   // a step is done: the kind after it calls
+      const n = all.findIndex(k => k.getAttribute("aria-pressed") === "true") + 1;
+      if (n && all[n] && step && e.source === step.contentWindow && e.data && e.data.liveStep === "done") all[n].classList.add("next");
+    });
+    all.forEach(k => k.addEventListener("click", () => { all.forEach(x => { x.setAttribute("aria-pressed", x === k); x.classList.remove("next"); }); open(k.value); }));
   }
 
   // The turning mark: once the page has arrived it turns one time (60 frames of 40 ms) and gives way to the still one. Left out where the visitor saves

@@ -93,7 +93,7 @@ h1{font-size:62px; line-height:1.05; font-weight:600; white-space:nowrap}
 .key{display:grid; place-items:center; background:linear-gradient(var(--key-1),var(--key-2)); color:var(--key-text); border:1px solid rgba(18,41,74,.35); border-radius:16px; box-shadow:0 4px 0 var(--key-side),0 12px 18px -8px rgba(18,50,93,.4); font-family:"Noto Naskh Arabic",var(--main); font-weight:600; line-height:1}
 .stage .key{position:absolute; width:74px; height:78px; padding-bottom:6px; font-size:38px}
 .k1{left:22px; top:21%; transform:rotate(-9deg)} .k2{right:20px; top:34%; transform:rotate(7deg)} .k3{left:34px; bottom:17%; transform:rotate(6deg)}
-.down{display:none}  /* shown on a slide alone: slides.css */
+.down,.dots{display:none}  /* shown on slides alone: slides.css */
 
 /* 2 to 5: a title and a sentence, and what they speak of. On a computer they stand beside it, where the reading begins; elsewhere above it */
 .part{position:relative; text-align:center; padding:34px 20px 38px; scroll-margin-top:71px}
@@ -103,6 +103,10 @@ h1{font-size:62px; line-height:1.05; font-weight:600; white-space:nowrap}
 @media (min-width:1200px){ .pair{display:grid; grid-template-columns:minmax(0,430px) 788px; justify-content:center; align-items:center; column-gap:56px} .vis{justify-self:center} }
 /* 2: try a letter. The app's own step, in a frame of its own size */
 .try{--text-2:var(--band-2); background:var(--band); color:#fff; padding-block:5px 14px}
+.kinds{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:20px} .kinds[hidden]{display:none}
+.kinds button{--small:15px; gap:0; min-width:116px; padding:8px 20px; border:1.5px solid rgba(255,255,255,.45); border-radius:18px; background:none; color:#fff; font-size:19px; font-weight:600; line-height:1.4}
+.kinds button[aria-pressed="true"]{--text-2:#4A6488; color:#12325D; background:#fff; border-color:#fff}
+.kinds .next{border-color:#fff; animation:next 1.8s ease-in-out infinite} @keyframes next{50%{background:rgba(255,255,255,.2); border-color:#fff}}  /* the step in hand is done: this one is next */
 .strip{display:flex; justify-content:center; align-items:center; gap:24px}
 .strip .phone{flex:none; width:180px; height:386px; border:5px solid #fff; border-radius:28px; opacity:.5; box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .live{flex:none; position:relative; z-index:2; width:380px; height:580px; height:clamp(560px,100svh - 79px,580px); border-radius:26px; overflow:hidden; background:var(--surface); box-shadow:0 34px 60px -26px rgba(0,0,0,.75)}
@@ -201,4 +205,4 @@ footer nav a{min-width:26px; text-align:center} footer nav a:not(:last-child)::a
 }
 @media (max-width:400px){ .bar{gap:8px} .end{gap:6px} .theme button{width:26px} .pill{--small:11px; padding-inline:11px; font-size:12.5px} }
 @media (max-width:359px){ .way{gap:24px} .way i{width:42px; height:42px} .way i+i::before{inset-inline-start:-17px; top:16px} .share,.bar:not(.top) .theme{display:none} h1{font-size:40px} .promise{font-size:20px} .wall{gap:10px 6px} }
-@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} .down svg{animation:down 1.5s ease-in-out 3} @keyframes down{50%{transform:translateY(4px)}} }
