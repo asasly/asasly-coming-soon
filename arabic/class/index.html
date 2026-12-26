@@ -25,7 +25,7 @@ try { const t = localStorage.getItem("asasly.theme"); if (t === "light" || t ===
 <link rel="stylesheet" href="/assets/fonts.css?v=ea181f207a">
 <style>
 /* The home page's colours, fonts and button, in one column. As there, each text is a pair: the visitor's language, and under it, smaller, the same in Arabic;
-   for whoever reads the site in Arabic (html.arab) the two change places */
+   whoever reads the site in Arabic (html.arab) has the Arabic alone */
 :root{
   --blue:#2A74C8; --bg:#F6F9FD; --surface:#FFFFFF; --text:#12325D; --text-2:#4F6E92;
   --line:#C9DCF2; --accent:#2A74C8; --card-tint:#E6F0FB;
@@ -58,8 +58,8 @@ a{color:inherit}
 .brand{unicode-bidi:isolate}
 h1, h2, p{margin:0; text-wrap:balance}
 .both{display:flex; flex-direction:column}
-.arab .both > [data-t]{order:1}
-:root:not(.arab) .both > .ar, .arab .both > [data-t]{font-size:var(--small, 14.5px); font-weight:400; line-height:1.6; color:var(--text-2)}
+.arab [data-t]{display:none}
+:root:not(.arab) .both > .ar{font-size:var(--small, 14.5px); font-weight:400; line-height:1.6; color:var(--text-2)}
 main{position:relative; flex:1 0 auto; width:100%; max-width:440px; display:flex; flex-direction:column; justify-content:center; padding:10px 0 12px}
 .name{display:flex; direction:ltr; align-items:center; align-self:center; gap:4px; text-decoration:none; font-weight:600; font-size:28px; line-height:1.15; white-space:nowrap}
 .name img{width:68px; height:68px}
@@ -118,12 +118,13 @@ const TEXTS = {"en": {"title": "Your teacher’s lessons are waiting for you", "
 const RTL = ["ar", "fa", "ur"];
 {
   // the visitor's language, found as the home page finds it: what they chose there, else the first of the phone's languages the site has, Arabic only
-  // when it comes first. For whoever reads the site in Arabic the Arabic comes first, and English under it
+  // when it comes first. The Arabic is on the page already, and whoever reads the site in Arabic has it alone
   let saved = null; try { saved = localStorage.getItem("asasly.lang"); } catch (e) {}
   const listed = c => c === "ar" || c in TEXTS, own = [...(navigator.languages || []), navigator.language || ""].map(l => l.split("-")[0]);
-  const root = document.documentElement, code = listed(saved) ? saved : own.find((c, i) => listed(c) && (c !== "ar" || i === 0)) || "en", lang = code === "ar" ? "en" : code;
-  root.lang = code; root.dir = RTL.includes(code) ? "rtl" : "ltr"; if (code === "ar") root.className = "arab";
-  document.querySelectorAll("[data-t]").forEach(el => { el.lang = lang; el.dir = RTL.includes(lang) ? "rtl" : "ltr"; el.textContent = TEXTS[lang][el.dataset.t]; });
+  const root = document.documentElement, code = listed(saved) ? saved : own.find((c, i) => listed(c) && (c !== "ar" || i === 0)) || "en";
+  root.lang = code; root.dir = RTL.includes(code) ? "rtl" : "ltr";
+  if (code === "ar") root.className = "arab";
+  else document.querySelectorAll("[data-t]").forEach(el => { el.lang = code; el.dir = root.dir; el.textContent = TEXTS[code][el.dataset.t]; });
   // the ready email names the visitor's language, as the home page's does: "ar" for whoever reads the site in Arabic
   document.getElementById("early").href = "mailto:hello@asasly.com?subject=" + encodeURIComponent("Asasly Arabic early access [" + code + "]");
   // On an Android phone a button opens the app with the list. A phone without the app comes back here by the address of S.browser_fallback_url, and is

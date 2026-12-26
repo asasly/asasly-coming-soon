@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://asasly.com/</loc></url>
+<url><loc>https://asasly.com/ar/</loc></url>
 <url><loc>https://asasly.com/help/</loc></url>
+<url><loc>https://asasly.com/ar/help/</loc></url>
 <url><loc>https://asasly.com/about/</loc></url>
+<url><loc>https://asasly.com/ar/about/</loc></url>
 <url><loc>https://asasly.com/letters/hamza/</loc></url>
 <url><loc>https://asasly.com/letters/beh/</loc></url>
 <url><loc>https://asasly.com/letters/jeem/</loc></url>
@@ -31,6 +34,34 @@
 <url><loc>https://asasly.com/letters/dad/</loc></url>
 <url><loc>https://asasly.com/letters/zah/</loc></url>
 <url><loc>https://asasly.com/letters/ghain/</loc></url>
+<url><loc>https://asasly.com/ar/letters/hamza/</loc></url>
+<url><loc>https://asasly.com/ar/letters/beh/</loc></url>
+<url><loc>https://asasly.com/ar/letters/jeem/</loc></url>
+<url><loc>https://asasly.com/ar/letters/dal/</loc></url>
+<url><loc>https://asasly.com/ar/letters/heh/</loc></url>
+<url><loc>https://asasly.com/ar/letters/waw/</loc></url>
+<url><loc>https://asasly.com/ar/letters/zain/</loc></url>
+<url><loc>https://asasly.com/ar/letters/hah/</loc></url>
+<url><loc>https://asasly.com/ar/letters/tah/</loc></url>
+<url><loc>https://asasly.com/ar/letters/yeh/</loc></url>
+<url><loc>https://asasly.com/ar/letters/kaf/</loc></url>
+<url><loc>https://asasly.com/ar/letters/lam/</loc></url>
+<url><loc>https://asasly.com/ar/letters/meem/</loc></url>
+<url><loc>https://asasly.com/ar/letters/noon/</loc></url>
+<url><loc>https://asasly.com/ar/letters/seen/</loc></url>
+<url><loc>https://asasly.com/ar/letters/ain/</loc></url>
+<url><loc>https://asasly.com/ar/letters/feh/</loc></url>
+<url><loc>https://asasly.com/ar/letters/sad/</loc></url>
+<url><loc>https://asasly.com/ar/letters/qaf/</loc></url>
+<url><loc>https://asasly.com/ar/letters/reh/</loc></url>
+<url><loc>https://asasly.com/ar/letters/sheen/</loc></url>
+<url><loc>https://asasly.com/ar/letters/teh/</loc></url>
+<url><loc>https://asasly.com/ar/letters/theh/</loc></url>
+<url><loc>https://asasly.com/ar/letters/khah/</loc></url>
+<url><loc>https://asasly.com/ar/letters/thal/</loc></url>
+<url><loc>https://asasly.com/ar/letters/dad/</loc></url>
+<url><loc>https://asasly.com/ar/letters/zah/</loc></url>
+<url><loc>https://asasly.com/ar/letters/ghain/</loc></url>
 <url><loc>https://asasly.com/privacy/</loc></url>
 <url><loc>https://asasly.com/terms/</loc></url>
 </urlset>

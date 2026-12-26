@@ -1,0 +1,51 @@
+/* The home page on a computer is a row of slides (26 Dec 2026): each section is as high as the window under the bar, whole, with air above and below
+   what stands in it, and the page comes to rest on one of them. Every size is in --u, one dot of a slide 1265 wide and 488 high, which is a window
+   of 1280 by 559: a larger one has the same slide, larger. No letter is smaller than 13 dots. home.html says for which windows this sheet is: a narrow, a very low
+   and an upright one have the page as site.css draws it, and so has a browser that cannot scale the live step. The page comes
+   to rest on a slide once site.js is there to turn them (html.on): without it a turn of the wheel would come back to where it began */
+@supports (scale:tan(atan2(1px,1px))){
+.slides{--one:min((100svh - 71px)/488,(100vw - 15px)/1265); --u:clamp(.82px,var(--one),1.5px); scroll-padding-top:71px} .slides.on{scroll-snap-type:y mandatory}
+.slides .hero,.slides .part{height:calc(100svh - 71px); min-height:0; max-height:none; margin:0; padding:0 20px; scroll-margin:0; scroll-snap-align:start; overflow:clip}
+.slides .hero{grid-template-columns:minmax(0,calc(600*var(--u))) calc(440*var(--u)); gap:calc(30*var(--u))}
+.slides .wave{height:calc(170*var(--u))} .slides .halo{width:calc(420*var(--u)); height:calc(420*var(--u))}
+.slides .mark{height:calc(132*var(--u))} .slides h1{font-size:calc(54*var(--u))}
+.slides .promise{--small:calc(17.5*var(--u)); margin-top:calc(8*var(--u)); font-size:calc(25*var(--u))}
+.slides .go{--small:max(13px,14*var(--u)); margin-top:calc(14*var(--u)); padding:calc(8*var(--u)) calc(36*var(--u)) calc(9*var(--u)); font-size:calc(18.5*var(--u))}
+.slides .soon{--small:max(13px,13.5*var(--u)); margin-top:calc(8*var(--u)); font-size:max(14px,15*var(--u))}
+.slides .phone{border-width:calc(6*var(--u)); border-radius:calc(29*var(--u))} .slides .stage .phone{width:calc(189*var(--u)); height:calc(404*var(--u))}
+.slides .stage .key{width:calc(64*var(--u)); height:calc(68*var(--u)); padding-bottom:calc(5*var(--u)); border-radius:calc(14*var(--u)); font-size:calc(33*var(--u))}
+.slides .k1{left:calc(32*var(--u))} .slides .k2{right:calc(30*var(--u))} .slides .k3{left:calc(44*var(--u))}
+.slides .down{position:absolute; bottom:calc(8*var(--u)); left:calc(50% - 14px); display:block; width:28px; height:28px; color:var(--accent)}  /* there is more below */
+.slides .pair{display:grid; grid-template-columns:calc(370*var(--u)) calc(800*var(--u)); justify-content:center; align-items:center; column-gap:calc(50*var(--u))} .slides .vis{justify-self:center; margin-top:0}
+.slides .part h2{--small:calc(19*var(--u)); font-size:calc(36*var(--u))}
+.slides .text .say{--small:max(13px,15.5*var(--u)); margin-top:calc(12*var(--u)); font-size:calc(18.5*var(--u))}
+.slides .strip{gap:calc(28*var(--u))} .slides .strip .phone{display:block; width:calc(166*var(--u)); height:calc(356*var(--u)); border-width:calc(4.5*var(--u))}
+.slides .live{width:calc(280.4*var(--u)); height:calc(428*var(--u)); border-radius:calc(21*var(--u))}  /* 380 by 580, the step's own size, made smaller or larger */
+.slides .live iframe{position:absolute; top:0; left:0; width:380px; height:580px; transform-origin:0 0; scale:tan(atan2(428*var(--u),580px))}
+.slides .steps{gap:calc(24*var(--u))} .slides .step{width:calc(182*var(--u))} .slides .pic{height:calc(245*var(--u)); border-radius:calc(24*var(--u))}
+.slides .step b{--small:calc(16*var(--u)); margin-top:calc(12*var(--u)); font-size:calc(20*var(--u))}
+.slides .step+.step::before{inset-inline-start:calc(-25*var(--u)); top:calc(120*var(--u)); width:calc(26*var(--u)); height:calc(6*var(--u)); background:radial-gradient(circle,#2E9E5B calc(2.6*var(--u)),transparent calc(3*var(--u))) 0 0/calc(10*var(--u)) calc(6*var(--u))}
+.slides .wall{grid-template-columns:repeat(7,calc(63*var(--u))); gap:calc(15*var(--u)) calc(12*var(--u))}
+.slides .wall .key{height:calc(67*var(--u)); padding-bottom:calc(7*var(--u)); border-radius:calc(14*var(--u)); font-size:calc(30.5*var(--u))}
+.slides .cap{--small:max(13px,15.5*var(--u)); margin-top:calc(17*var(--u)); font-size:calc(19*var(--u))} .slides .tap{--small:max(13px,14*var(--u)); margin-top:calc(5*var(--u)); font-size:max(14px,15.5*var(--u))}
+/* the last one shares its height with the foot of the page: the reader the app is made for on one side, the others on the other */
+.slides .who{--u:calc(var(--fit,1)*clamp(.82px,var(--one),1.5px)); height:calc(100svh - 135px); display:grid; grid-template-columns:calc(544*var(--u)) calc(610*var(--u)); justify-content:center; align-content:center; align-items:center; gap:calc(14*var(--u)) calc(56*var(--u))}
+.slides .who h2{font-size:calc(32*var(--u))}
+.slides .lead{display:block; width:auto; margin-top:calc(12*var(--u)); padding:calc(16*var(--u)) calc(16*var(--u)) calc(18*var(--u)); border-radius:calc(24*var(--u))}
+.slides .lead svg{width:calc(56*var(--u)); height:calc(56*var(--u)); margin:0 auto calc(4*var(--u)); stroke-width:.95} .slides .lead h3{--small:calc(18*var(--u)); font-size:calc(24*var(--u))}
+.slides .lead .say{--small:max(13px,15*var(--u)); margin:calc(5*var(--u)) auto 0; font-size:max(14px,17*var(--u))}
+.slides .also{--small:max(13px,15*var(--u)); justify-content:flex-start; margin:0; padding-inline-start:calc(52*var(--u)); font-size:calc(18.5*var(--u))}
+.slides .cards{display:block; margin-top:calc(5*var(--u))} .slides .card{position:relative; padding-block:calc(11*var(--u)) calc(12*var(--u)); padding-inline:calc(52*var(--u)) 0; text-align:start} .slides .card+.card{border-inline-start:0; border-top:1px solid var(--line)}
+.slides .card svg{position:absolute; inset-inline-start:calc(2*var(--u)); top:calc(50% - 17*var(--u)); width:calc(34*var(--u)); height:calc(34*var(--u))}
+.slides .card>a{display:block; margin-top:calc(-6*var(--u)); padding-top:calc(6*var(--u))}  /* a card that is a door */
+.slides .card h3{--small:max(13px,15*var(--u)); flex-flow:row wrap; align-items:baseline; column-gap:calc(12*var(--u)); margin:0; font-size:max(14px,18*var(--u))}
+.slides .card .say{--small:max(13px,14*var(--u)); align-items:flex-start; max-width:none; margin:calc(2*var(--u)) 0 0; font-size:max(14px,15.5*var(--u)); text-wrap:pretty}
+.slides .none{--small:max(13px,15*var(--u)); grid-column:1/-1; margin:0; font-size:max(14px,17*var(--u))}
+.slides footer{height:64px; align-items:center; padding-block:0; line-height:1.5}
+/* Urdu's lines are the tallest, and the German of the last slide the longest; Arabic stands alone, and larger */
+.slides[lang="ur"]{--fit:.93} .slides[lang="ur"] .who .own{padding-top:.1em; line-height:1.8} .slides[lang="ur"] footer .own{padding-top:0; line-height:1.7} .slides[lang="ur"] .card{padding-block:calc(6*var(--u)) calc(8*var(--u))}
+.slides[lang="de"]{--fit:.95} .slides[lang="de"] .card{padding-block:calc(8*var(--u)) calc(9*var(--u))} .slides[lang="ur"] .go{padding-block:calc(11*var(--u)) calc(4*var(--u))}
+.slides[lang="ar"] .promise{margin-top:calc(9*var(--u)); font-size:calc(31*var(--u))} .slides[lang="ar"] .text .say{font-size:calc(20*var(--u))}
+.slides[lang="ar"] .go{margin-top:calc(18*var(--u)); padding:calc(9*var(--u)) calc(40*var(--u)) calc(11*var(--u)); font-size:calc(20*var(--u))} .slides[lang="ar"] .soon{margin-top:calc(11*var(--u)); font-size:calc(16*var(--u))}
+.slides[lang="ar"] .who h2{font-size:calc(36*var(--u))} .slides[lang="ar"] .lead h3{font-size:calc(28*var(--u))} .slides[lang="ar"] .lead .say{font-size:calc(19*var(--u))} .slides[lang="ar"] .card h3{font-size:calc(20.5*var(--u))} .slides[lang="ar"] .card .say{font-size:calc(17*var(--u))}
+}
