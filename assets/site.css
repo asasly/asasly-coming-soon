@@ -205,4 +205,4 @@ footer nav a{min-width:26px; text-align:center} footer nav a:not(:last-child)::a
 }
 @media (max-width:400px){ .bar{gap:8px} .end{gap:6px} .theme button{width:26px} .pill{--small:11px; padding-inline:11px; font-size:12.5px} }
 @media (max-width:359px){ .way{gap:24px} .way i{width:42px; height:42px} .way i+i::before{inset-inline-start:-17px; top:16px} .share,.bar:not(.top) .theme{display:none} h1{font-size:40px} .promise{font-size:20px} .wall{gap:10px 6px} }
-@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} .down svg{animation:down 1.5s ease-in-out 3} @keyframes down{50%{transform:translateY(4px)}} }
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} .here .down svg{animation:down 1.5s ease-in-out 3} @keyframes down{50%{transform:translateY(4px)}} }

@@ -96,7 +96,9 @@
       a.href = "#" + p.id; name.className = title.className; name.innerHTML = title.innerHTML; a.append(name); return a;
     }));
     parts[0].parentElement.after(dots);
-    const at = () => { const n = here(); [...dots.children].forEach((a, i) => i === n ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); };
+    const at = () => {   // the dot of the slide one is at is marked, and its arrow moves a little as it comes
+      const n = here(); [...dots.children].forEach((a, i) => { i === n ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); parts[i].classList.toggle("here", i === n); });
+    };
     addEventListener("scroll", at, { passive: true }); at();
     addEventListener("click", e => {
       const a = e.target.closest(".down,.dots a"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -112,7 +114,7 @@
       rise.onfinish = () => { if (scrollY) { root.style.scrollSnapType = "none"; requestAnimationFrame(() => root.style.scrollSnapType = ""); } still(); };   // where a finger moved the page meanwhile, it rests on a slide again
     };
     const touched = e => {
-      times = 2; clearTimeout(soon); if (!risen()) return;
+      times = 2; clearTimeout(soon); if (!risen() || e.button > 0) return;   // a press of the right button may have no end that the page is told of
       if (e.type === "keydown") rise.cancel();
       else if (e.type === "pointerdown") { rise.pause(); ["pointerup", "pointercancel"].forEach(t => addEventListener(t, () => setTimeout(() => risen() && rise.play()), { once: true })); }   // what is pressed stays under the hand
       else rise.updatePlaybackRate(rise.currentTime < 1200 ? -3 : 3);

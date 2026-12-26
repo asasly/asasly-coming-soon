@@ -26,10 +26,10 @@
 .row .key{width:104px; height:100px; padding:0 0 10px; border-radius:20px; font-size:50px}
 .c .key{margin:0 auto} .c b{--small:14px; margin-top:12px; font-size:16.5px; font-weight:600; line-height:1.35}
 .two{gap:14px} .two .c{width:206px}
-/* the hamza joins no letter: what it stands on at the start of a word, in place of shapes, and the alef without it */
+/* the hamza joins no letter: what it stands on at the start of a word, in place of shapes; and before that the alef without it, on a card of its own */
 .same{display:flex; align-items:center; gap:7px} .same i{font-style:normal; font-size:26px; font-weight:700; line-height:1; color:var(--text)}
 .equal .key{width:64px; height:68px; font-size:32px} .equal .key:last-child{padding:.12em 0 0}  /* an alef under a hamza and a vowel is tall: it stands lower, so all three keep clear of the key's edges */
-.alef{direction:rtl; display:flex; align-items:center; justify-content:center; gap:22px; margin-top:22px} .alef .key{flex:none; width:64px; height:68px; padding:0 0 7px; border-radius:15px; font-size:32px}
+.alef{direction:rtl; display:flex; align-items:center; justify-content:center; gap:22px} .alef .key{flex:none; width:64px; height:68px; padding:0 0 7px; border-radius:15px; font-size:32px}
 .alef p{--small:14.5px; font-size:17px; font-weight:600; line-height:1.5}
 .shot{width:226px; margin:14px auto 0; border:1px solid var(--line); border-radius:18px; overflow:hidden} .shot img{width:100%; height:auto}
 /* one picture, for every letter whose writing the app does not teach yet: on a computer it stands beside the rest, and the page is whole in one window */
@@ -37,6 +37,7 @@
 @media (min-width:1240px){
   .one{max-width:1240px; grid-template-columns:330px minmax(0,1fr) 312px} .one .seen{grid-column:auto; align-content:start} .one .shot{width:270px}
   .one .equal{gap:18px} .one .same{gap:8px} .one .equal .key{width:56px; height:60px; border-radius:13px; font-size:28px} .one .equal .key:first-child{padding-bottom:6px}
+  .one .alef{padding-block:11px 14px} .one .alef .key{width:56px; height:60px; border-radius:13px; font-size:28px}
 }
 
 @media (max-width:1283px){ .letters{padding-inline:max(16px,calc(50% - 311px))} }  /* two rows of fourteen */
