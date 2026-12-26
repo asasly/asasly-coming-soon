@@ -62,6 +62,11 @@
     });
   }
 
+  // «Help»: an address that ends in a question's name (/help/#language) opens on its answer
+  const answer = () => { const q = $(location.hash.slice(1)); if (q && q.matches(".asked>details")) { q.open = true; q.scrollIntoView(); } };
+  if (location.hash) answer();
+  addEventListener("hashchange", answer);
+
   // The app's own step: asked for when the visitor comes near it, never before
   const live = $("live");
   if (live) {
