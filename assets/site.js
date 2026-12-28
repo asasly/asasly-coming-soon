@@ -65,10 +65,11 @@
   const here = () => performance.now() - moved < 500 ? goal : Math.round(many(scrollY));
   const large = () => !!window.visualViewport && visualViewport.scale > 1.01;   // made larger with two fingers, a slide is read where it is left: neither the wheel nor the snapping moves it
   const risen = () => !!rise && /running|paused/.test(rise.playState);   // the look at the next slide, below
+  const snap = () => root.style.scrollSnapType = large() ? "none" : "";
   const go = n => {
     if (risen()) {   // it is under way: it becomes a part of the road, so that nothing jumps and the page ends where it should
       const by = -new DOMMatrix(getComputedStyle(parts[0].parentElement).transform).f; rise.cancel();
-      root.style.scrollSnapType = "none"; scrollTo({ top: scrollY + by, behavior: "instant" }); clearTimeout(rest); rest = setTimeout(() => root.style.scrollSnapType = "", 900);
+      root.style.scrollSnapType = "none"; scrollTo({ top: scrollY + by, behavior: "instant" }); clearTimeout(rest); rest = setTimeout(snap, 900);
     }
     moved = performance.now(); goal = Math.max(0, Math.min(parts.length - 1, n)); scrollTo(0, goal * parts[0].getBoundingClientRect().height);
   };
@@ -81,14 +82,16 @@
     far += e.deltaY; root.style.scrollSnapType = "none"; clearTimeout(rest);   // the page follows the touchpad, and comes to rest when it is left
     rest = setTimeout(() => {
       const n = Math.round(was + many(far)); go(n === was && Math.abs(far) > 40 ? n + Math.sign(far) : n);
-      rest = setTimeout(() => root.style.scrollSnapType = "", 900);
+      rest = setTimeout(snap, 900);
     }, 100);
   };
   const slides = root.classList.contains("slides"); if (slides) { addEventListener("wheel", turn, { passive: false }); root.classList.add("on"); }   // on: the page now rests on its slides
-  if (slides && window.visualViewport) visualViewport.addEventListener("resize", () => { clearTimeout(rest); root.style.scrollSnapType = large() ? "none" : ""; });
+  if (slides && window.visualViewport) visualViewport.addEventListener("resize", () => { clearTimeout(rest); snap(); });
 
-  // Whoever opens such a page learns that there is more below. Dots at its side, one for each slide, say where one is and open the others. And while the first is left
-  // alone the page rises a little, shows the head of the next one and goes back: after three seconds, once more after nine, and never again once anything is touched
+  // Whoever opens such a page learns that there is more below. Dots at its side, one for each slide, say where one is and open the others. Every slide but the last has a button
+  // at its foot in the next one's name, which beats as the slide comes. And while a slide is left alone the page rises a little, shows the head of the next one and goes back:
+  // after three seconds, once more after nine; not once something in it was pressed, the live step too, nor on a slide whose next one was seen before
+  let watch = () => {};
   if (slides && parts.length > 1) {
     const dots = document.createElement("nav"); dots.className = "dots"; dots.setAttribute("aria-label", document.querySelector("h1").textContent);
     dots.append(...[...parts].map(p => {
@@ -96,32 +99,39 @@
       a.href = "#" + p.id; name.className = title.className; name.innerHTML = title.innerHTML; a.append(name); return a;
     }));
     parts[0].parentElement.after(dots);
-    const at = () => {   // the dot of the slide one is at is marked, and its arrow moves a little as it comes
-      const n = here(); [...dots.children].forEach((a, i) => { i === n ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); parts[i].classList.toggle("here", i === n); });
+    let n = -1, seen = -1, times = 2, soon;   // the slide one is at, the furthest one reached, and how many times the next one was shown on it
+    const at = () => {   // the dot of the slide one is at is marked, and its button beats as it comes
+      const to = here(); if (to !== n) {
+        n = to; times = quiet || n <= seen || n > parts.length - 2 ? 2 : 0; seen = Math.max(seen, n);
+        [...dots.children].forEach((a, i) => { i === n ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); parts[i].classList.toggle("here", i === n); });
+      }
+      still();
     };
-    addEventListener("scroll", at, { passive: true }); at();
     addEventListener("click", e => {
       const a = e.target.closest(".down,.dots a"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault(); go([...parts].findIndex(p => a.hash === "#" + p.id)); at();
     });
-    let times = quiet ? 2 : 0, soon;
     const still = () => { clearTimeout(soon); if (times < 2) soon = setTimeout(show, times ? 9000 : 3000); };
     const show = () => {
       if (document.hidden || large() || !getComputedStyle(root).getPropertyValue("--one")) return;
       if (document.querySelector(".turning")) return still();
-      times++; const up = { transform: "translateY(" + -.17 * parts[0].offsetHeight + "px)" }, easing = "cubic-bezier(.45,0,.2,1)";
+      times++; root.style.scrollSnapType = "none";   // or the page would follow the slide it rests on, and nothing would be seen to move
+      const up = { transform: "translateY(" + -.17 * parts[0].offsetHeight + "px)" }, easing = "cubic-bezier(.45,0,.2,1)";
       rise = parts[0].parentElement.animate([{ transform: "none", easing }, { ...up, offset: .36 }, { ...up, offset: .62, easing }, { transform: "none" }], 2400);
-      rise.onfinish = () => { if (scrollY) { root.style.scrollSnapType = "none"; requestAnimationFrame(() => root.style.scrollSnapType = ""); } still(); };   // where a finger moved the page meanwhile, it rests on a slide again
+      rise.onfinish = () => {
+        if (performance.now() - last > 200) snap();   // where a finger moved the page meanwhile it rests on a slide again; a push of a touchpad under way sees to it itself
+        parts[n].classList.remove("here"); void parts[n].offsetWidth; parts[n].classList.add("here"); still();   // and the button beats once more
+      };
     };
     const touched = e => {
-      times = 2; clearTimeout(soon); if (!risen() || e.button > 0) return;   // a press of the right button may have no end that the page is told of
-      if (e.type === "keydown") rise.cancel();
-      else if (e.type === "pointerdown") { rise.pause(); ["pointerup", "pointercancel"].forEach(t => addEventListener(t, () => setTimeout(() => risen() && rise.play()), { once: true })); }   // what is pressed stays under the hand
+      if (e.type === "pointerdown" || e.type === "keydown") times = 2;
+      still(); if (!risen() || e.button > 0) return;   // a press of the right button may have no end that the page is told of
+      if (e.type === "keydown") { rise.cancel(); snap(); }
+      else if (e.type === "pointerdown") { rise.pause(); ["pointerup", "pointercancel"].forEach(t => e.view.addEventListener(t, () => setTimeout(() => risen() && rise.play()), { once: true })); }   // what is pressed stays under the hand
       else rise.updatePlaybackRate(rise.currentTime < 1200 ? -3 : 3);
     };
-    ["wheel", "pointerdown", "keydown", "scroll"].forEach(t => addEventListener(t, touched, { passive: true, capture: true }));
-    addEventListener("pointermove", still, { passive: true });
-    if (document.readyState === "complete") still(); else addEventListener("load", still);
+    watch = w => { ["wheel", "pointerdown", "keydown", "scroll"].forEach(t => w.addEventListener(t, touched, { passive: true, capture: true })); w.addEventListener("pointermove", still, { passive: true }); };
+    watch(window); addEventListener("scroll", at, { passive: true }); addEventListener("load", still); at();
   }
 
   // The app's own step: asked for when the visitor comes near it, never before; and where there are several, another when its kind is chosen
@@ -130,7 +140,7 @@
     const near = new IntersectionObserver(seen => { if (seen.some(e => e.isIntersecting)) open(live.dataset.try); }, { rootMargin: "600px" });
     const open = at => {
       near.disconnect(); const f = step = document.createElement("iframe"); f.title = live.dataset.title; f.src = "/try/" + at + "/" + (night() ? "#night" : ""); live.replaceChildren(f);
-      if (slides) f.addEventListener("load", () => f.contentWindow.addEventListener("wheel", turn, { passive: false }));
+      if (slides) f.addEventListener("load", () => { f.contentWindow.addEventListener("wheel", turn, { passive: false }); watch(f.contentWindow); });
     };
     near.observe(live);
     if (kinds) kinds.hidden = false;

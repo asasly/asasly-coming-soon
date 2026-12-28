@@ -35,7 +35,7 @@
 /* on a computer everything stands side by side, the two pictures beside the rest: the page is as low as its tallest column, and is seen nearly whole at once. What has to be
    narrower in a narrower window follows it, between 1150 and 1280 */
 @media (min-width:1150px){
-  .letter{max-width:1280px; padding-top:14px; gap:14px; grid-template-columns:clamp(205px,calc(27vw - 105px),240px) minmax(0,1fr) clamp(472px,calc(38.5vw + 29px),522px)}
+  .letter{align-content:start; max-width:1280px; padding-top:14px; gap:14px; grid-template-columns:clamp(205px,calc(27vw - 105px),240px) minmax(0,1fr) clamp(472px,calc(38.5vw + 29px),522px)}
   .big .key{width:180px; height:190px; border-radius:30px; font-size:96px} .big h1{--small:clamp(19.2px,calc(2.59vw - 10.4px),21px); margin-top:24px; font-size:clamp(26px,calc(3.5vw - 14px),31px)}
   .facts,.seen{gap:14px} .seen{grid-column:auto; align-content:start} .seen .fact{padding-inline:14px} .shot{width:auto; margin-top:10px}
   .fact{padding:12px 18px 14px} .fact h2{font-size:clamp(20px,1.72vw,22px)}
@@ -56,5 +56,6 @@
   .four{gap:9px} .four .c{flex:0 1 74px} .four .key{aspect-ratio:74/76; font-size:33px} .c b{--small:13px; font-size:15px}
   .two .c{flex:0 1 156px} .two .key{width:82px}
   .equal{flex-direction:column; align-items:center; gap:18px} .equal .key{width:82px; height:82px; aspect-ratio:auto; font-size:38px} .same{gap:16px} .same i{font-size:32px}
-  .seen{gap:12px} .seen .fact{padding:12px 8px 14px} .seen h2{--small:clamp(13px,3.6vw,14.5px); font-size:min(18px,4.7vw)} .shot{width:100%; margin-top:10px}
+  .seen{gap:12px} .seen .fact{padding:12px 8px 14px} .seen h2{--small:clamp(13px,3.6vw,14.5px); margin-inline:-5px; font-size:clamp(13.9px,4.25vw,18px)}  /* one line, where the phone enlarges letters too */
+  .shot{width:100%; margin-top:10px}
 }

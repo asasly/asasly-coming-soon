@@ -50,7 +50,7 @@ h1,h2,h3,p,ul{margin:0; padding:0} ul{list-style:none} img{display:block} a{colo
 .name{justify-self:start; display:flex; align-items:center; gap:10px; font-weight:600; font-size:23px; text-decoration:none; white-space:nowrap}
 .name img{width:30px; height:30px; border-radius:22%}
 .end{justify-self:end; display:flex; align-items:center; gap:16px}
-.pill,.go{--text-2:#fff; background:var(--blue); color:#fff; border-radius:99px; text-align:center; text-decoration:none; font-weight:600; white-space:nowrap}
+.pill,.go,.down{border-radius:99px; text-align:center; text-decoration:none; font-weight:600; white-space:nowrap} .pill,.go{--text-2:#fff; background:var(--blue); color:#fff}
 .pill{--small:11.5px; padding:4px 18px 5px; font-size:14px; line-height:1.35}
 .pill:hover,.go:hover{background:#2467B8}
 .name,.pill{transition:opacity .2s,visibility .2s}
@@ -205,4 +205,4 @@ footer nav a{min-width:26px; text-align:center} footer nav a:not(:last-child)::a
 }
 @media (max-width:400px){ .bar{gap:8px} .end{gap:6px} .theme button{width:26px} .pill{--small:11px; padding-inline:11px; font-size:12.5px} }
 @media (max-width:359px){ .way{gap:24px} .way i{width:42px; height:42px} .way i+i::before{inset-inline-start:-17px; top:16px} .share,.bar:not(.top) .theme{display:none} h1{font-size:40px} .promise{font-size:20px} .wall{gap:10px 6px} }
-@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} .here .down svg{animation:down 1.5s ease-in-out 3} @keyframes down{50%{transform:translateY(4px)}} }
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
