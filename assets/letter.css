@@ -1,8 +1,8 @@
 /* A letter's own page (26 Dec 2026): what site.css does not hold. Every letter that is taught is in the lessons' font, as .key has it. */
 /* ḥ ṭ ṣ ḍ ẓ in the names of five letters, which no file of Plex holds: made by make_web_fonts.py */
 @font-face{font-family:'Asasly Dots';font-weight:600;font-display:swap;src:url(/assets/fonts/asasly-dots-600.woff2) format('woff2');unicode-range:U+1E0D, U+1E25, U+1E63, U+1E6D, U+1E93}
-.letters{direction:rtl; display:flex; flex-wrap:wrap; justify-content:center; gap:9px; padding:12px 16px 14px; background:var(--tint); border-bottom:1px solid var(--line)}
-.letters .key{flex:none; width:36px; height:40px; padding-bottom:4px; border-radius:10px; font-size:18px; text-decoration:none; box-shadow:0 3px 0 var(--key-side)}
+.letters{direction:rtl; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:12px 8px 14px; background:var(--tint); border-bottom:1px solid var(--line)}
+.letters .key{flex:none; width:35px; height:40px; padding-bottom:4px; border-radius:10px; font-size:18px; text-decoration:none; box-shadow:0 3px 0 var(--key-side)}
 .letters .key[aria-current]{color:#fff; background:linear-gradient(#3d8be0,#2467b8); border-color:#1c5599; box-shadow:0 3px 0 #174a86}
 .letter{width:100%; max-width:1180px; margin:0 auto; padding:22px 20px 40px; display:grid; grid-template-columns:400px minmax(0,1fr); gap:22px; text-align:center}
 
@@ -32,15 +32,20 @@
 .alef{direction:rtl; display:flex; align-items:center; justify-content:center; gap:22px} .alef .key{flex:none; width:64px; height:68px; padding:0 0 7px; border-radius:15px; font-size:32px}
 .alef p{--small:14.5px; font-size:17px; font-weight:600; line-height:1.5}
 .shot{width:226px; margin:14px auto 0; border:1px solid var(--line); border-radius:18px; overflow:hidden} .shot img{width:100%; height:auto}
-/* one picture, for every letter whose writing the app does not teach yet: on a computer it stands beside the rest, and the page is whole in one window */
-.one .seen{grid-template-columns:minmax(0,1fr)}
-@media (min-width:1240px){
-  .one{max-width:1240px; grid-template-columns:330px minmax(0,1fr) 312px} .one .seen{grid-column:auto; align-content:start} .one .shot{width:270px}
-  .one .equal{gap:18px} .one .same{gap:8px} .one .equal .key{width:56px; height:60px; border-radius:13px; font-size:28px} .one .equal .key:first-child{padding-bottom:6px}
-  .one .alef{padding-block:11px 14px} .one .alef .key{width:56px; height:60px; border-radius:13px; font-size:28px}
+/* on a computer everything stands side by side, the two pictures beside the rest: the page is as low as its tallest column, and is seen nearly whole at once. What has to be
+   narrower in a narrower window follows it, between 1150 and 1280 */
+@media (min-width:1150px){
+  .letter{max-width:1280px; padding-top:14px; gap:14px; grid-template-columns:clamp(205px,calc(27vw - 105px),240px) minmax(0,1fr) clamp(472px,calc(38.5vw + 29px),522px)}
+  .big .key{width:180px; height:190px; border-radius:30px; font-size:96px} .big h1{--small:clamp(19.2px,calc(2.59vw - 10.4px),21px); margin-top:24px; font-size:clamp(26px,calc(3.5vw - 14px),31px)}
+  .facts,.seen{gap:14px} .seen{grid-column:auto; align-content:start} .seen .fact{padding-inline:14px} .shot{width:auto; margin-top:10px}
+  .fact{padding:12px 18px 14px} .fact h2{font-size:clamp(20px,1.72vw,22px)}
+  .row{gap:12px; margin-top:10px} .row .key{width:78px; height:73px; padding-bottom:8px; border-radius:16px; font-size:38px} .c b{margin-top:10px}
+  .two .c{width:auto; flex:0 1 186px} .two b{--small:13.6px; font-size:clamp(14.5px,1.21vw,15.5px)}
+  .equal{gap:clamp(10px,calc(3vw - 24px),14px)} .same{gap:4px} .same i{font-size:21px} .equal .key,.alef .key{width:clamp(44px,calc(4.6vw - 9px),50px); height:49px; border-radius:12px; font-size:23.5px} .equal .key:first-child{padding-bottom:5px}
+  .alef{padding-block:7px 10px; gap:16px}
 }
 
-@media (max-width:1283px){ .letters{padding-inline:max(16px,calc(50% - 311px))} }  /* two rows of fourteen */
+@media (max-width:1228px){ .letters{padding-inline:max(16px,calc(50% - 297px))} }  /* two rows of fourteen */
 @media (max-width:1040px){ .letter{grid-template-columns:300px minmax(0,1fr)} .row{gap:14px} .equal{gap:16px} .equal .key{width:54px; height:58px; border-radius:13px; font-size:27px} }
 @media (max-width:860px){
   .letters{flex-wrap:nowrap; justify-content:flex-start; gap:8px; padding-inline:16px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none} .letters::-webkit-scrollbar{display:none}
@@ -51,6 +56,5 @@
   .four{gap:9px} .four .c{flex:0 1 74px} .four .key{aspect-ratio:74/76; font-size:33px} .c b{--small:13px; font-size:15px}
   .two .c{flex:0 1 156px} .two .key{width:82px}
   .equal{flex-direction:column; align-items:center; gap:18px} .equal .key{width:82px; height:82px; aspect-ratio:auto; font-size:38px} .same{gap:16px} .same i{font-size:32px}
-  .seen{display:grid; gap:12px} .letter:not(.one) .fact .shot{margin-top:10px} .letter:not(.one) .seen .fact{padding:12px 8px 14px} .letter:not(.one) .seen h2{--small:clamp(13px,3.6vw,14.5px); font-size:min(18px,4.7vw)} .letter:not(.one) .shot{width:100%}
-  .one .shot{width:236px}
+  .seen{gap:12px} .seen .fact{padding:12px 8px 14px} .seen h2{--small:clamp(13px,3.6vw,14.5px); font-size:min(18px,4.7vw)} .shot{width:100%; margin-top:10px}
 }
