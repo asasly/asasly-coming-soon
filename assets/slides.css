@@ -18,11 +18,11 @@
 /* there is more below: every slide but the last names the next one, in ONE button (28 Dec 2026): the foot's middle, one size, white with a blue ring and its arrow on a blue disc,
    by day and by night; it beats three times as its slide comes, and once the mark has turned on the first. What stands in a slide ends above it. And dots at
    the side say where one is and how many are left; site.js writes them, from the slides' own titles. --t: the longest name of each language, on every page, at 14 dots */
-.slides{--t:190} .slides[lang="ar"]{--t:173} .slides[lang="fr"]{--t:244} .slides[lang="es"]{--t:224} .slides[lang="id"]{--t:219} .slides[lang="ur"]{--t:205} .slides[lang="tr"]{--t:157} .slides[lang="fa"]{--t:187} .slides[lang="bn"]{--t:176} .slides[lang="hi"]{--t:184} .slides[lang="pt"]{--t:241} .slides[lang="de"]{--t:240} .slides[lang="ru"]{--t:273} .slides[lang="zh"]{--t:168}
+.slides{--t:193} .slides[lang="ar"]{--t:173} .slides[lang="fr"]{--t:244} .slides[lang="es"]{--t:224} .slides[lang="id"]{--t:240} .slides[lang="ur"]{--t:205} .slides[lang="tr"]{--t:163} .slides[lang="fa"]{--t:187} .slides[lang="bn"]{--t:176} .slides[lang="hi"]{--t:184} .slides[lang="pt"]{--t:241} .slides[lang="de"]{--t:249} .slides[lang="ru"]{--t:273} .slides[lang="zh"]{--t:168}
 .slides .hero .words,.slides .pair{padding-bottom:calc(60*var(--u))}
 .slides .down{--small:max(13px,12.5*var(--u)); position:absolute; z-index:3; bottom:calc(8*var(--u)); left:50%; transform:translateX(-50%); display:flex; justify-content:center; align-items:center; gap:calc(10*var(--u)); padding:calc(4*var(--u)) calc(20*var(--u)) calc(3*var(--u)); border:2px solid var(--blue); box-shadow:0 0 0 5px rgba(110,170,235,.4),0 12px 22px -12px rgba(18,50,93,.8); font-size:max(14px,14*var(--u)); line-height:1.35; --text-2:#4F6E92; background:#fff; color:var(--navy)}  /* white by day and by night: its own colours, not the look's */
 .slides .down:hover{background:#E6F0FB} .slides[lang="hi"] .down{padding-block:calc(2*var(--u))} .slides[lang="hi"] .down .both{padding-top:calc(4*var(--u))}  /* what stands above the line in Hindi keeps inside the ring; Urdu's, below */
-.slides .what .down{bottom:calc(8*var(--u) - 1px)} .slides .down .both{flex:1; min-width:calc(var(--t)*max(1px,var(--u)))} .slides .down svg{flex:none; width:calc(32*var(--u)); height:calc(32*var(--u)); padding:calc(5*var(--u)); border-radius:50%; background:var(--blue); color:#fff}
+.slides :is(.what,.reader:nth-of-type(odd)) .down{bottom:calc(8*var(--u) - 1px)} .slides .down .both{flex:1; min-width:calc(var(--t)*max(1px,var(--u)))} .slides .down svg{flex:none; width:calc(32*var(--u)); height:calc(32*var(--u)); padding:calc(5*var(--u)); border-radius:50%; background:var(--blue); color:#fff}
 @media (prefers-reduced-motion:no-preference){
 .slides .here .down{animation:beat 1s ease-out .6s 3} .slides .here .down svg{animation:dip 1s ease-in-out .6s 3} .slides .here:has(.turning) :is(.down,.down svg){animation:none}
 @keyframes beat{0%{box-shadow:0 0 0 5px rgba(110,170,235,.75),0 12px 22px -12px rgba(18,50,93,.8)} 100%{box-shadow:0 0 0 22px rgba(110,170,235,0),0 12px 22px -12px rgba(18,50,93,.8)}} @keyframes dip{50%{transform:translateY(4px)}} }
@@ -33,33 +33,24 @@
 .slides .part h2{--small:calc(19*var(--u)); font-size:calc(36*var(--u))}
 .slides .text .say{--small:max(13px,15.5*var(--u)); margin-top:calc(12*var(--u)); font-size:calc(18.5*var(--u))}
 .slides .kinds{gap:calc(10*var(--u)); margin-top:calc(20*var(--u))} .slides .kinds button{--small:max(13px,14*var(--u)); min-width:calc(104*var(--u)); padding:calc(7*var(--u)) calc(18*var(--u)); border-radius:calc(16*var(--u)); font-size:calc(18*var(--u))}
+.slides .reader{grid-template-columns:calc(322*var(--u)) calc(806*var(--u)); column-gap:calc(44*var(--u))} .slides .devices{--d:var(--u)}
+.slides .reader h2{font-size:calc(34*var(--u))} .slides .reader h3{--small:calc(16.5*var(--u)); margin-top:calc(8*var(--u)); font-size:calc(22*var(--u))} .slides .also{--small:max(13px,14.5*var(--u)); margin-bottom:calc(2*var(--u)); font-size:max(14px,17*var(--u))}
 .slides .strip{gap:calc(28*var(--u))} .slides .strip .phone{display:block; width:calc(166*var(--u)); height:calc(356*var(--u)); border-width:calc(4.5*var(--u))}
-.slides .live{width:calc(262*var(--u)); height:calc(400*var(--u)); border-radius:calc(20*var(--u))}  /* 380 by 580, the step's own size, made smaller or larger */
-.slides .live iframe{position:absolute; top:0; left:0; width:380px; height:580px; transform-origin:0 0; scale:tan(atan2(400*var(--u),580px))}
+.slides .live{--h:min(384*var(--u),.9*(100svh - 135px)); width:calc(.6552*var(--h)); height:calc(var(--h)); border-radius:calc(20*var(--u))}  /* 380 by 580, the step's own size, made smaller or larger */
+.slides .live iframe{position:absolute; top:0; left:0; width:380px; height:580px; transform-origin:0 0; scale:tan(atan2(var(--h),580px))}
 .slides .steps{gap:calc(24*var(--u))} .slides .step{width:calc(179*var(--u))} .slides .pic{height:calc(245*var(--u)); border-radius:calc(24*var(--u))}
 .slides .step b{--small:calc(16*var(--u)); margin-top:calc(12*var(--u)); font-size:calc(20*var(--u))}
 .slides .step+.step::before{inset-inline-start:calc(-25*var(--u)); top:calc(120*var(--u)); width:calc(26*var(--u)); height:calc(6*var(--u)); background:radial-gradient(circle,var(--warm) calc(2.6*var(--u)),transparent calc(3*var(--u))) 0 0/calc(10*var(--u)) calc(6*var(--u))}
 .slides .wall{grid-template-columns:repeat(7,calc(63*var(--u))); gap:calc(12*var(--u))}
 .slides .wall .key{height:calc(62*var(--u)); padding-bottom:calc(7*var(--u)); border-radius:calc(14*var(--u)); font-size:calc(30.5*var(--u))}
 .slides .cap{--small:max(13px,15.5*var(--u)); margin-top:calc(12*var(--u)); font-size:calc(19*var(--u))} .slides .tap{--small:max(13px,14*var(--u)); margin-top:calc(4*var(--u)); font-size:max(14px,15.5*var(--u))}
-/* the last one shares its height with the foot of the page: the reader the app is made for on one side, the others on the other */
-.slides .who{--u:calc(var(--fit,1)*clamp(.82px,var(--one),1.5px)); height:calc(100svh - 135px); display:grid; grid-template-columns:calc(544*var(--u)) calc(610*var(--u)); justify-content:center; align-content:center; align-items:center; gap:calc(14*var(--u)) calc(56*var(--u))}
-.slides .who h2{font-size:calc(32*var(--u))}
-.slides .lead{display:block; width:auto; margin-top:calc(12*var(--u)); padding:calc(16*var(--u)) calc(16*var(--u)) calc(18*var(--u)); border-radius:calc(24*var(--u))}
-.slides .lead svg{width:calc(56*var(--u)); height:calc(56*var(--u)); margin:0 auto calc(4*var(--u)); stroke-width:.95} .slides .lead h3{--small:calc(18*var(--u)); font-size:calc(24*var(--u))}
-.slides .lead .say{--small:max(13px,15*var(--u)); margin:calc(5*var(--u)) auto 0; font-size:max(14px,17*var(--u))}
-.slides .also{--small:max(13px,15*var(--u)); justify-content:flex-start; margin:0; padding-inline-start:calc(52*var(--u)); font-size:calc(18.5*var(--u))}
-.slides .cards{display:block; margin-top:calc(5*var(--u))} .slides .card{position:relative; padding-block:calc(11*var(--u)) calc(12*var(--u)); padding-inline:calc(52*var(--u)) 0; text-align:start} .slides .card+.card{border-inline-start:0; border-top:1px solid var(--line)}
-.slides .card svg{position:absolute; inset-inline-start:calc(2*var(--u)); top:calc(50% - 17*var(--u)); width:calc(34*var(--u)); height:calc(34*var(--u))}
-.slides .card>a{display:block; margin-top:calc(-6*var(--u)); padding-top:calc(6*var(--u))}  /* a card that is a door */
-.slides .card h3{--small:max(13px,15*var(--u)); flex-flow:row wrap; align-items:baseline; column-gap:calc(12*var(--u)); margin:0; font-size:max(14px,18*var(--u))}
-.slides .card .say{--small:max(13px,14*var(--u)); align-items:flex-start; max-width:none; margin:calc(2*var(--u)) 0 0; font-size:max(14px,15.5*var(--u)); text-wrap:pretty}
-.slides .none{--small:max(13px,15*var(--u)); grid-column:1/-1; margin:0; font-size:max(14px,17*var(--u))}
+/* the last one shares its height with the foot of the page, and names no next one */
+.slides .try{height:calc(100svh - 135px); padding-bottom:0} .slides .none{--small:max(13px,14*var(--u)); margin-top:calc(16*var(--u)); font-size:max(14px,16*var(--u))}
 .slides footer{height:64px; align-items:center; padding-block:0; line-height:1.5}
-/* Urdu's lines are the tallest, and the German of the last slide the longest; Arabic stands alone, and larger */
-.slides[lang="ur"]{--fit:.93} .slides[lang="ur"] .mark{height:calc(104*var(--u))} .slides[lang="ur"] .hero .own{padding-top:.1em; line-height:1.8} .slides[lang="ur"] .pair{padding-bottom:calc(67*var(--u))} .slides[lang="ur"] .down{padding-block:calc(2*var(--u))} .slides[lang="ur"] .down .both{padding-block:calc(16.5*var(--u)) calc(1.1*var(--u))} .slides[lang="ur"] .down .both>*{padding-top:0; line-height:1.2} .slides[lang="ur"] .who .own{padding-top:.1em; line-height:1.8} .slides[lang="ur"] footer .own{padding-top:0; line-height:1.7} .slides[lang="ur"] .card{padding-block:calc(6*var(--u)) calc(8*var(--u))}
-.slides[lang="de"]{--fit:.95} .slides[lang="de"] .card{padding-block:calc(8*var(--u)) calc(9*var(--u))} .slides[lang="ur"] .go{padding-block:calc(11*var(--u)) calc(4*var(--u))}
+/* Urdu's lines are the tallest; Arabic stands alone, and larger */
+.slides[lang="ur"] .mark{height:calc(104*var(--u))} .slides[lang="ur"] .hero .own{padding-top:.1em; line-height:1.8} .slides[lang="ur"] .pair{padding-bottom:calc(67*var(--u))} .slides[lang="ur"] .try{padding-bottom:0} .slides[lang="ur"] .reader .own{padding-top:.1em; line-height:1.8} .slides[lang="ur"] .reader h2{font-size:calc(31*var(--u))} .slides[lang="ur"] .down{padding-block:calc(2*var(--u))} .slides[lang="ur"] .down .both{padding-block:max(17px,19*var(--u)) calc(1.1*var(--u))} .slides[lang="ur"] .down .both>*{padding-top:0; line-height:1.2} .slides[lang="ur"] footer .own{padding-top:0; line-height:1.7}
+.slides[lang="ur"] .go{padding-block:calc(11*var(--u)) calc(4*var(--u))}
 .slides[lang="ar"] .promise{margin-top:calc(9*var(--u)); font-size:calc(31*var(--u))} .slides[lang="ar"] .text .say{font-size:calc(20*var(--u))}
 .slides[lang="ar"] .go{margin-top:calc(18*var(--u)); padding:calc(9*var(--u)) calc(40*var(--u)) calc(11*var(--u)); font-size:calc(20*var(--u))} .slides[lang="ar"] .soon{margin-top:calc(11*var(--u)); font-size:calc(16*var(--u))}
-.slides[lang="ar"] .down{padding:calc(5*var(--u)) calc(22*var(--u)) calc(6*var(--u)); font-size:calc(17*var(--u)); line-height:1.5} .slides[lang="ar"] .who h2{font-size:calc(36*var(--u))} .slides[lang="ar"] .lead h3{font-size:calc(28*var(--u))} .slides[lang="ar"] .lead .say{font-size:calc(19*var(--u))} .slides[lang="ar"] .card h3{font-size:calc(20.5*var(--u))} .slides[lang="ar"] .card .say{font-size:calc(17*var(--u))}
+.slides[lang="ar"] .down{padding:calc(5*var(--u)) calc(22*var(--u)) calc(6*var(--u)); font-size:calc(17*var(--u)); line-height:1.5}
 }
