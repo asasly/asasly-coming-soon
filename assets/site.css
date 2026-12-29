@@ -1,10 +1,13 @@
-/* The look of the site's pages (25 Dec 2026). The colours follow the app's Navy theme. Every text stands in two languages, in one element of the class
+/* The look of the site's pages (25 Dec 2026). The colours follow the app's Navy theme, with one warm colour in three places (Tamer, 29 Dec 2026): what shows the way,
+   which is the vowel marks of the titles and the keys, the path between the pictures and the dot of the place (--warm); the light behind the phone (--glow); and the early
+   trial's button (--call). Everything else is blue. Every text stands in two languages, in one element of the class
    .both: .own, the visitor's, which the page is built on, and under it .ar, the same in Arabic, smaller and quieter: always there, as a help and a
    translation. The pages in Arabic have the .own alone. */
 :root{
   --navy:#12325D; --blue:#2A74C8; --bg:#F6F9FD; --surface:#fff; --text:#12325D; --text-2:#4F6E92; --line:#C9DCF2; --accent:#2A74C8; --tint:#E6F0FB;
   --hatch:rgba(42,116,200,.12); --wave:rgba(42,116,200,.22); --band:#12325D; --lead:#12325D; --band-2:#C9DDF3; --frame:#12325D;
   --key-1:#fff; --key-2:#d9e0e9; --key-side:#8593a5; --key-text:#12294a;
+  --warm:#D9731F; --glow:rgba(255,165,82,.55); --call:#FFA552; --call-text:#12325D; font-palette:light;  /* the marks' own colours are in the fonts: asasly-sources/fonts/make_marks.py */
   --main:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --own:var(--main);
   color-scheme:light;
 }
@@ -12,7 +15,7 @@
   :root:not([data-theme="light"]){
     --bg:#0F141C; --surface:#18202C; --text:#E8EFF8; --text-2:#A3B6CC; --line:#2E3A4E; --accent:#5AA9F0; --tint:#161E2A;
     --hatch:rgba(90,169,240,.10); --wave:rgba(90,169,240,.22); --band:#0A1A33; --lead:#17396B; --frame:#33435C;
-    --key-1:#5a6577; --key-2:#3a424f; --key-side:#141a23; --key-text:#f3f6fb; color-scheme:dark;
+    --key-1:#5a6577; --key-2:#3a424f; --key-side:#141a23; --key-text:#f3f6fb; --warm:#FFA552; --glow:rgba(255,165,82,.36); font-palette:dark; color-scheme:dark;
   }
   :root:not([data-theme="light"]) .day{display:none!important}
 }
@@ -21,7 +24,7 @@
 :root[data-theme="dark"]{
   --bg:#0F141C; --surface:#18202C; --text:#E8EFF8; --text-2:#A3B6CC; --line:#2E3A4E; --accent:#5AA9F0; --tint:#161E2A;
   --hatch:rgba(90,169,240,.10); --wave:rgba(90,169,240,.22); --band:#0A1A33; --lead:#17396B; --frame:#33435C;
-  --key-1:#5a6577; --key-2:#3a424f; --key-side:#141a23; --key-text:#f3f6fb; color-scheme:dark;
+  --key-1:#5a6577; --key-2:#3a424f; --key-side:#141a23; --key-text:#f3f6fb; --warm:#FFA552; --glow:rgba(255,165,82,.36); font-palette:dark; color-scheme:dark;
 }
 :root[data-theme="dark"] .day{display:none!important}
 /* the scripts that IBM Plex Sans Arabic does not cover; a Chinese reader's own device has a good font already */
@@ -30,6 +33,9 @@
 :root[lang="ur"]{--own:"Noto Nastaliq Urdu",var(--main)}
 :root[lang="zh"]{--own:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",var(--main)}
 
+/* Plex's own letters for the titles in Arabic, their vowel marks in the warm colour: made by make_marks.py. Not in fonts.css, which the legal pages ask for too */
+@font-face{font-family:'Asasly Marks';font-weight:400;font-display:swap;src:url(/assets/fonts/asasly-marks-400.woff2) format('woff2');unicode-range:U+20, U+60C, U+61B, U+61F, U+621-63A, U+640-652, U+660-669, U+670}
+@font-face{font-family:'Asasly Marks';font-weight:700;font-display:swap;src:url(/assets/fonts/asasly-marks-700.woff2) format('woff2');unicode-range:U+20, U+60C, U+61B, U+61F, U+621-63A, U+640-652, U+660-669, U+670}
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:hidden; scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px); -webkit-text-size-adjust:100%; text-size-adjust:100%}
 body{margin:0; overflow-x:clip; background:var(--bg); color:var(--text); font-family:var(--main); font-size:17px; line-height:1.6; padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
@@ -43,16 +49,16 @@ h1,h2,h3,p,ul{margin:0; padding:0} ul{list-style:none} img{display:block} a{colo
 .title{--small:20px; font-weight:600}
 .whole{white-space:nowrap}
 .clause{display:inline-block}
-.ba{font-family:var(--main); font-weight:700}
+.ba{font-weight:700} .ba,.title [lang="ar"],.promise [lang="ar"]{font-family:"Asasly Marks",var(--main)}  /* Plex's own letters, the marks in the warm colour */
 
 /* the bar */
 .bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; height:71px; padding:0 38px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; background:var(--bg); border-bottom:1px solid var(--line)}
 .name{justify-self:start; display:flex; align-items:center; gap:10px; font-weight:600; font-size:23px; text-decoration:none; white-space:nowrap}
 .name img{width:30px; height:30px; border-radius:22%}
 .end{justify-self:end; display:flex; align-items:center; gap:16px}
-.pill,.go,.down{border-radius:99px; text-align:center; text-decoration:none; font-weight:600; white-space:nowrap} .pill,.go{--text-2:#fff; background:var(--blue); color:#fff}
+.pill,.go,.down{border-radius:99px; text-align:center; text-decoration:none; font-weight:600; white-space:nowrap} .go{--text-2:#fff; background:var(--blue); color:#fff} .pill,#go{--text-2:var(--call-text); background:var(--call); color:var(--call-text)}  /* a button is blue; the early trial's two, in the bar and on the first slide, are warm */
 .pill{--small:11.5px; padding:4px 18px 5px; font-size:14px; line-height:1.35}
-.pill:hover,.go:hover{background:#2467B8}
+.go:hover{background:#2467B8} .pill:hover,#go:hover{background:#FF9838}
 .name,.pill{transition:opacity .2s,visibility .2s}
 .top .name,.top .pill{opacity:0; visibility:hidden}
 .share,.theme button{display:grid; place-items:center; padding:0; background:transparent; color:var(--text-2); cursor:pointer}
@@ -85,7 +91,7 @@ h1{font-size:62px; line-height:1.05; font-weight:600; white-space:nowrap}
 .go{--small:14.5px; display:inline-flex; margin-top:16px; padding:8px 38px 9px; font-size:19.5px; line-height:1.4; box-shadow:0 14px 28px -16px rgba(18,50,93,.8)}
 .soon{--small:13px; margin-top:9px; font-size:15px}
 .stage{position:relative; height:100%; display:grid; place-items:center}
-.halo{position:absolute; width:470px; height:470px; border-radius:50%; background:radial-gradient(closest-side,rgba(42,116,200,.26),rgba(42,116,200,0))}
+.halo{position:absolute; width:560px; height:560px; border-radius:50%; background:radial-gradient(closest-side,var(--glow),rgba(255,165,82,0))}
 .phone{position:relative; background:var(--surface); border:7px solid var(--frame); border-radius:34px; overflow:hidden; box-shadow:0 34px 60px -30px rgba(18,50,93,.65)}
 .phone img{width:100%; height:100%; object-fit:cover; object-position:top}
 .stage .phone{width:232px; height:496px}
@@ -102,7 +108,7 @@ h1{font-size:62px; line-height:1.05; font-weight:600; white-space:nowrap}
 @media (max-width:1199px){ .pair{display:flex; flex-direction:column; align-items:center} }
 @media (min-width:1200px){ .pair{display:grid; grid-template-columns:minmax(0,430px) 788px; justify-content:center; align-items:center; column-gap:56px} .vis{justify-self:center} }
 /* 2: try a letter. The app's own step, in a frame of its own size */
-.try{--text-2:var(--band-2); background:var(--band); color:#fff; padding-block:5px 14px}
+.try{--text-2:var(--band-2); background:var(--band); color:#fff; font-palette:dark; padding-block:5px 14px}
 .kinds{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:20px} .kinds[hidden]{display:none}
 .kinds button{--small:15px; gap:0; min-width:116px; padding:8px 20px; border:1.5px solid rgba(255,255,255,.45); border-radius:18px; background:none; color:#fff; font-size:19px; font-weight:600; line-height:1.4}
 .kinds button[aria-pressed="true"]{--text-2:#4A6488; color:#12325D; background:#fff; border-color:#fff}
@@ -116,7 +122,7 @@ h1{font-size:62px; line-height:1.05; font-weight:600; white-space:nowrap}
 .step{position:relative; width:172px}
 .pic{height:232px; border:1px solid var(--line); border-radius:24px; overflow:hidden; box-shadow:0 22px 40px -26px rgba(18,50,93,.6)} .pic img{width:100%; height:100%; object-fit:cover; object-position:top}
 .step b{--small:16px; margin-top:10px; font-size:20px; font-weight:600; line-height:1.35; text-wrap:balance}
-.step+.step::before{content:""; position:absolute; inset-inline-start:-24px; top:114px; width:26px; height:6px; background:radial-gradient(circle,#2E9E5B 2.6px,transparent 3px) 0 0/10px 6px}
+.step+.step::before{content:""; position:absolute; inset-inline-start:-24px; top:114px; width:26px; height:6px; background:radial-gradient(circle,var(--warm) 2.6px,transparent 3px) 0 0/10px 6px}
 /* 4: what you learn */
 .what{background:var(--tint); border-block:1px solid var(--line)}
 .wall{direction:rtl; display:grid; grid-template-columns:repeat(7,64px); gap:16px 12px; justify-content:center}
@@ -127,7 +133,7 @@ a.key{transition:transform .12s; -webkit-tap-highlight-color:transparent} a.key:
 .tap{margin-top:8px; font-size:16px}  /* what a tap does, for a finger that sees no key rise */
 /* 5: for whom. The reader the app is made for has the one full card, in the app's navy; the others stand under it, without one */
 .who{padding-block:26px 28px}
-.lead{--text-2:var(--band-2); width:min(1062px,100%); margin:16px auto 0; padding:22px 24px 24px; border-radius:26px; background:var(--lead); color:#fff; box-shadow:0 26px 46px -28px rgba(18,50,93,.75)}
+.lead{--text-2:var(--band-2); width:min(1062px,100%); margin:16px auto 0; padding:22px 24px 24px; border-radius:26px; background:var(--lead); color:#fff; font-palette:dark; box-shadow:0 26px 46px -28px rgba(18,50,93,.75)}
 .lead svg{width:46px; height:46px; margin:0 auto 6px; color:#A9D3FB} .lead h3{font-size:31px; line-height:1.35; text-wrap:balance}
 .also{--small:15px; margin-top:20px; font-size:18.5px; font-weight:600}
 .cards{display:flex; justify-content:center; margin-top:10px}
@@ -190,7 +196,7 @@ footer nav a{min-width:26px; text-align:center} footer nav a:not(:last-child)::a
   .hero{display:block; height:calc(100svh - 118px); min-height:560px; max-height:900px; padding:10px 16px 0}
   .mark{height:104px; margin-bottom:2px} h1{font-size:45px} .promise{--small:16px; margin-top:4px; font-size:22px; line-height:1.35}
   .go{--small:13.5px; margin-top:11px; padding:8px 34px 9px; font-size:18px} .soon{margin-top:6px; font-size:14.5px}
-  .stage{display:block; height:auto; width:min(370px,100%); margin:14px auto 0} .stage .phone{width:262px; height:560px; margin:0 auto} .halo{left:50%; top:-40px; margin-left:-235px}
+  .stage{display:block; height:auto; width:min(370px,100%); margin:14px auto 0} .stage .phone{width:262px; height:560px; margin:0 auto} .halo{left:50%; top:-60px; margin-left:-280px}
   .stage .key{width:60px; height:64px; font-size:31px} .k1{left:-4px; top:40px} .k2{right:-4px; top:96px} .k3{left:-6px; top:176px; bottom:auto}
   .part{padding-block:30px 34px} .part h2{--small:18px; font-size:30px} .say{--small:15px; margin-top:8px; font-size:17px}
   .try{padding-block:12px 28px} .try h2{font-size:27px}
