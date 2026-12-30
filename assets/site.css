@@ -7,7 +7,7 @@
   --navy:#12325D; --blue:#2A74C8; --bg:#F6F9FD; --surface:#fff; --text:#12325D; --text-2:#4F6E92; --line:#C9DCF2; --accent:#2A74C8; --tint:#E6F0FB;
   --hatch:rgba(42,116,200,.12); --wave:rgba(42,116,200,.22); --band:#12325D; --lead:#1F5EA6; --band-2:#C9DDF3; --frame:#12325D;
   --key-1:#fff; --key-2:#d9e0e9; --key-side:#8593a5; --key-text:#12294a;
-  --warm:#D9731F; --glow:rgba(255,165,82,.55); --call:#FFA552; --call-text:#12325D; font-palette:light;  /* the marks' own colours are in the fonts: asasly-sources/fonts/make_marks.py */
+  --warm:#D9731F; --row:#fff; --glow:rgba(255,165,82,.55); --call:#FFA552; --call-text:#12325D; font-palette:light;  /* the marks' own colours are in the fonts: asasly-sources/fonts/make_marks.py */
   --main:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --own:var(--main);
   color-scheme:light;
 }
@@ -15,7 +15,7 @@
   :root:not([data-theme="light"]){
     --bg:#0F141C; --surface:#18202C; --text:#E8EFF8; --text-2:#A3B6CC; --line:#2E3A4E; --accent:#5AA9F0; --tint:#161E2A;
     --hatch:rgba(90,169,240,.10); --wave:rgba(90,169,240,.22); --band:#0A1A33; --lead:#8CC4FF; --frame:#33435C;
-    --key-1:#5a6577; --key-2:#3a424f; --key-side:#141a23; --key-text:#f3f6fb; --warm:#FFA552; --glow:rgba(255,165,82,.36); font-palette:dark; color-scheme:dark;
+    --key-1:#5a6577; --key-2:#3a424f; --key-side:#141a23; --key-text:#f3f6fb; --warm:#FFA552; --row:#223F5F; --glow:rgba(255,165,82,.36); font-palette:dark; color-scheme:dark;
   }
   :root:not([data-theme="light"]) .day{display:none!important}
 }
@@ -24,7 +24,7 @@
 :root[data-theme="dark"]{
   --bg:#0F141C; --surface:#18202C; --text:#E8EFF8; --text-2:#A3B6CC; --line:#2E3A4E; --accent:#5AA9F0; --tint:#161E2A;
   --hatch:rgba(90,169,240,.10); --wave:rgba(90,169,240,.22); --band:#0A1A33; --lead:#8CC4FF; --frame:#33435C;
-  --key-1:#5a6577; --key-2:#3a424f; --key-side:#141a23; --key-text:#f3f6fb; --warm:#FFA552; --glow:rgba(255,165,82,.36); font-palette:dark; color-scheme:dark;
+  --key-1:#5a6577; --key-2:#3a424f; --key-side:#141a23; --key-text:#f3f6fb; --warm:#FFA552; --row:#223F5F; --glow:rgba(255,165,82,.36); font-palette:dark; color-scheme:dark;
 }
 :root[data-theme="dark"] .day{display:none!important}
 /* the scripts that IBM Plex Sans Arabic does not cover; a Chinese reader's own device has a good font already */
@@ -49,7 +49,7 @@ h1,h2,h3,p,ul{margin:0; padding:0} ul{list-style:none} img{display:block} a{colo
 .title{--small:20px; font-weight:600}
 .whole{white-space:nowrap}
 .clause{display:inline-block}
-.ba{font-weight:700} .ba,.title [lang="ar"],.promise [lang="ar"]{font-family:"Asasly Marks",var(--main)}  /* Plex's own letters, the marks in the warm colour */
+.ba{font-weight:700} .ba,.title [lang="ar"],.brand [lang="ar"],.promise [lang="ar"]{font-family:"Asasly Marks",var(--main)}  /* Plex's own letters, the marks in the warm colour */
 
 /* the bar */
 .bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; height:71px; padding:0 38px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; background:var(--bg); border-bottom:1px solid var(--line)}
@@ -84,10 +84,11 @@ h1,h2,h3,p,ul{margin:0; padding:0} ul{list-style:none} img{display:block} a{colo
 .hero{position:relative; height:calc(100svh - 141px); min-height:500px; max-height:860px; display:grid; grid-template-columns:minmax(0,640px) 460px; justify-content:center; align-items:center; gap:30px; padding:0 24px; overflow:hidden; text-align:center}
 .wave{position:absolute; inset:auto 0 0; width:100%; height:180px; -webkit-mask-image:linear-gradient(transparent,#000 60%); mask-image:linear-gradient(transparent,#000 60%)}
 .words{position:relative}
-.mark{position:relative; height:158px; width:max-content; margin:0 auto 4px} .mark img{height:100%; width:auto}
+.mark{position:relative; height:134px; width:max-content; margin:0 auto 4px} :root[lang="ar"] .mark{height:158px} .mark img{height:100%; width:auto}
 .mark .turn{position:absolute; inset:0; opacity:0} .mark.turning .turn{opacity:1} .mark.turning .still{opacity:0} .mark.settle .turn{opacity:0; transition:opacity .3s} .mark.settle .still{opacity:1; transition:opacity .3s}
 h1{font-size:62px; line-height:1.05; font-weight:600; white-space:nowrap}
-.promise{--small:19px; margin-top:8px; font-size:27px; font-weight:600; line-height:1.4; text-wrap:balance}
+.brand{--small:15.5px; margin-top:3px; color:var(--lead); font-size:18.5px; font-weight:600; line-height:1.35}  /* his slogan, the name's own line (30 Dec 2026): over the headline, quieter than it */
+.promise{--small:19px; margin-top:12px; font-size:27px; font-weight:600; line-height:1.4; text-wrap:balance}
 .go{--small:14.5px; display:inline-flex; margin-top:16px; padding:8px 38px 9px; font-size:19.5px; line-height:1.4; box-shadow:0 14px 28px -16px rgba(18,50,93,.8)}
 .soon{--small:13px; margin-top:9px; font-size:15px}
 .stage{position:relative; height:100%; display:grid; place-items:center}
@@ -107,27 +108,36 @@ h1{font-size:62px; line-height:1.05; font-weight:600; white-space:nowrap}
 .say{--small:16px; gap:3px; max-width:62ch; margin:12px auto 0; font-size:19px; text-wrap:balance}
 @media (max-width:1199px){ .pair{display:flex; flex-direction:column; align-items:center} }
 @media (min-width:1200px){ .pair{display:grid; grid-template-columns:minmax(0,430px) 788px; justify-content:center; align-items:center; column-gap:56px} .vis{justify-self:center} }
-/* 2 to 5: for whom. The readers one after another, first the one the app is made for (Tamer, 29 Dec 2026): each with the app as he has it, on a big screen, a tablet and a phone,
-   and the settings he needs on the phone. The three stand together in one drawing, 806 by 384 of its own dots (--d), the same way round in every language; on a phone
-   the big screen is above and the two under it */
-.reader:nth-of-type(odd){background:var(--tint); border-block:1px solid var(--line)}
+/* 2 to 6: for whom. The readers one after another, first the one the app is made for (Tamer, 29 and 30 Dec 2026): each with the app on what he learns on, a phone or a tablet, or, for
+   the teacher alone, the big screen, where the web version runs in a browser; and beside it the settings he needs, large enough to be read. A drawing is 806 by 384 of its own dots (--d);
+   on a phone the settings come under it */
+.reader:nth-of-type(even){background:var(--tint); border-block:1px solid var(--line)}
 .also{--small:15px; margin-bottom:4px; color:var(--text-2); font-size:18px; font-weight:600}
 .reader h3{--small:17px; margin-top:8px; color:var(--lead); font-size:23px; line-height:1.35; text-wrap:balance}
 .reader .text a{display:block; text-decoration:none}
-.devices{--d:min(1px,(100vw - 32px)/806); position:relative; direction:ltr; width:calc(806*var(--d)); height:calc(384*var(--d))}
-.devices>*{position:absolute; border:calc(7*var(--d)) solid var(--frame); background:var(--frame); box-shadow:0 calc(30*var(--d)) calc(54*var(--d)) calc(-28*var(--d)) rgba(18,50,93,.65)}
-.devices img{width:100%; height:100%; object-fit:cover}
-.screen{left:calc(198*var(--d)); top:0; width:calc(536*var(--d)); height:calc(307.6*var(--d)); border-radius:calc(16*var(--d))} .screen img{border-radius:calc(9*var(--d))}
-.screen::after{content:""; position:absolute; top:100%; left:calc(50% - 95*var(--d)); width:calc(190*var(--d)); height:calc(34*var(--d)); background:var(--frame); clip-path:polygon(38% 0,62% 0,65% 82%,100% 82%,100% 100%,0 100%,0 82%,35% 82%)}
-.tablet{right:0; bottom:0; width:calc(250*var(--d)); height:calc(191*var(--d)); border-radius:calc(19*var(--d))} .tablet img{border-radius:calc(11*var(--d))}
-.devices .phone{left:0; bottom:0; width:calc(184*var(--d)); height:calc(384*var(--d)); border-width:calc(6*var(--d)); border-radius:calc(30*var(--d))}
-/* 6: how you learn */
+.web{--small:15px; display:flex; justify-content:center; align-items:flex-start; gap:.45em; margin-top:12px; color:var(--lead); font-size:18px; font-weight:600; line-height:1.45} .web svg{flex:none; width:1.3em; height:1.45em}  /* what the class is shown: the web version */
+.devices{--d:min(1px,(100vw - 32px)/806); display:flex; justify-content:center; align-items:center; gap:calc(38*var(--d)); width:calc(806*var(--d)); height:calc(384*var(--d))}
+.devices>*{position:relative; flex:none; border:calc(7*var(--d)) solid var(--frame); background:var(--frame); box-shadow:0 calc(30*var(--d)) calc(54*var(--d)) calc(-28*var(--d)) rgba(18,50,93,.65)}
+.devices img{display:block; width:100%; height:100%; object-fit:cover}
+.devices .phone{width:calc(184*var(--d)); height:calc(384*var(--d)); border-width:calc(6*var(--d)); border-radius:calc(30*var(--d))}
+.tablet{width:calc(505*var(--d)); height:calc(382.2*var(--d)); border-radius:calc(24*var(--d))} .tablet img{border-radius:calc(14*var(--d))}
+.tablet.upright{width:calc(290*var(--d)); height:calc(382*var(--d))}  /* it stands, as a notebook does */
+.screen{display:flex; flex-direction:column; align-self:flex-start; width:calc(600*var(--d)); height:calc(343.6*var(--d)); border-radius:calc(16*var(--d))} .screen img{flex:1; min-height:0; border-radius:0 0 calc(9*var(--d)) calc(9*var(--d))}
+.address{position:relative; flex:none; display:grid; place-items:center; height:max(20px,26*var(--d)); border-radius:calc(9*var(--d)) calc(9*var(--d)) 0 0; background:var(--line)}  /* the browser's bar over the app */
+.address span{padding:1px calc(56*var(--d)) 2px; border-radius:20px; background:var(--row); color:var(--text); font-size:max(13px,13.5*var(--d)); font-weight:600; line-height:1.15}
+.address::before{content:""; position:absolute; left:calc(13*var(--d)); width:calc(8*var(--d)); height:calc(8*var(--d)); border-radius:50%; color:var(--text-2); background:currentColor; box-shadow:calc(14*var(--d)) 0,calc(28*var(--d)) 0; opacity:.55}
+.screen::after{content:""; position:absolute; top:100%; left:calc(50% - 105*var(--d)); width:calc(210*var(--d)); height:calc(37*var(--d)); background:var(--frame); clip-path:polygon(38% 0,62% 0,65% 82%,100% 82%,100% 100%,0 100%,0 82%,35% 82%)}
+.set,.card{overflow:hidden; border:1px solid var(--line)!important; border-radius:calc(22*var(--d)); background:var(--row)!important} .set{width:calc(350*var(--d)); height:calc(269.4*var(--d))}
+#arabs .set,#teach .set{align-self:flex-end; width:calc(310*var(--d)); height:calc(238.6*var(--d)); margin-inline-start:calc(-56*var(--d))}  /* over the edge of the tablet, and over a corner of the screen: the same corner in every language, for beside the other one stand the class's keys */
+#teach .devices{direction:ltr} #teach .set{margin-inline-start:calc(-142*var(--d))}
+#lives .devices{gap:0} #lives .phone{z-index:1; margin-inline:calc(-31*var(--d))} .card{width:calc(340*var(--d)); height:calc(84.4*var(--d)); border-radius:calc(18*var(--d))} .card:first-child{padding-inline-end:calc(31*var(--d))} .card:last-child{padding-inline-start:calc(31*var(--d))}  /* one at each side, coming out from behind the phone */
+/* 7: how you learn */
 .steps{display:flex; justify-content:center; gap:22px}
 .step{position:relative; width:172px}
 .pic{height:232px; border:1px solid var(--line); border-radius:24px; overflow:hidden; box-shadow:0 22px 40px -26px rgba(18,50,93,.6)} .pic img{width:100%; height:100%; object-fit:cover; object-position:top}
 .step b{--small:16px; margin-top:10px; font-size:20px; font-weight:600; line-height:1.35; text-wrap:balance}
 .step+.step::before{content:""; position:absolute; inset-inline-start:-24px; top:114px; width:26px; height:6px; background:radial-gradient(circle,var(--warm) 2.6px,transparent 3px) 0 0/10px 6px}
-/* 7: what you learn */
+/* 8: what you learn */
 .what{background:var(--tint); border-block:1px solid var(--line)}
 .wall{direction:rtl; display:grid; grid-template-columns:repeat(7,64px); gap:16px 12px; justify-content:center}
 .wall .key{height:70px; padding-bottom:7px; border-radius:14px; font-size:31px; text-decoration:none}
@@ -135,7 +145,7 @@ a.key{transition:transform .12s; -webkit-tap-highlight-color:transparent} a.key:
 .wall .key:first-child{color:#fff; background:linear-gradient(#3d8be0,#2467b8); border-color:#1c5599; box-shadow:0 4px 0 #174a86,0 12px 18px -8px rgba(18,50,93,.4)}
 .cap{--small:15.5px; margin-top:20px; font-size:19px; font-weight:600}
 .tap{margin-top:8px; font-size:16px}  /* what a tap does, for a finger that sees no key rise */
-/* 8: try a letter. The app's own step, in a frame of its own size */
+/* 9: try a letter. The app's own step, in a frame of its own size */
 .try{--text-2:var(--band-2); background:var(--band); color:#fff; font-palette:dark; padding-block:5px 14px}
 .kinds{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:20px} .kinds[hidden]{display:none}
 .kinds button{--small:15px; gap:0; min-width:116px; padding:8px 20px; border:1.5px solid rgba(255,255,255,.45); border-radius:18px; background:none; color:#fff; font-size:19px; font-weight:600; line-height:1.4}
@@ -178,7 +188,7 @@ footer nav a{min-width:26px; text-align:center} footer nav a:not(:last-child)::a
 :root[lang="ur"] .go{padding-block:12px 5px}
 /* Arabic alone: the room of the second line goes to the words, and to the air about them */
 :root[lang="ar"] .title{font-weight:700} :root[lang="ar"] .text .say{font-size:20px; line-height:1.75}
-:root[lang="ar"] .promise{margin-top:10px; font-size:clamp(23px,6.4vw,34px); font-weight:700}
+:root[lang="ar"] .brand{font-size:21px} :root[lang="ar"] .promise{margin-top:10px; font-size:clamp(23px,6.4vw,34px); font-weight:700}
 :root[lang="ar"] .go{margin-top:18px; padding:9px 40px 11px; font-size:20.5px} :root[lang="ar"] .soon{margin-top:12px; font-size:16px}
 :root[lang="ar"] .pill{padding-block:7px 8px} :root[lang="ar"] .lang [lang="ar"][hreflang]{padding-block:11px} :root[lang="ar"] footer{align-items:center}
 
@@ -195,7 +205,7 @@ footer nav a{min-width:26px; text-align:center} footer nav a:not(:last-child)::a
   .bar:not(.top) .share,.bar:not(.top) .lang summary b,.bar:not(.top) .lang .chev{display:none} .bar:not(.top) .lang summary{width:32px; height:32px; padding:0; justify-content:center}
   .end{gap:8px} .pill{padding:5px 15px}
   .hero{display:block; height:calc(100svh - 118px); min-height:560px; max-height:900px; padding:10px 16px 0}
-  .mark{height:104px; margin-bottom:2px} h1{font-size:45px} .promise{--small:16px; margin-top:4px; font-size:22px; line-height:1.35}
+  .mark{height:86px; margin-bottom:2px} :root[lang="ar"] .mark{height:104px} h1{font-size:45px} .brand{--small:14px; margin-top:0; font-size:16.5px} .promise{--small:16px; margin-top:8px; font-size:22px; line-height:1.35}
   .go{--small:13.5px; margin-top:11px; padding:8px 34px 9px; font-size:18px} .soon{margin-top:6px; font-size:14.5px}
   .stage{display:block; height:auto; width:min(370px,100%); margin:14px auto 0} .stage .phone{width:262px; height:560px; margin:0 auto} .halo{left:50%; top:-60px; margin-left:-280px}
   .stage .key{width:60px; height:64px; font-size:31px} .k1{left:-4px; top:40px} .k2{right:-4px; top:96px} .k3{left:-6px; top:176px; bottom:auto}
@@ -204,11 +214,12 @@ footer nav a{min-width:26px; text-align:center} footer nav a:not(:last-child)::a
   .live{width:min(379px,calc(100vw - 32px)); height:620px; height:clamp(560px,100svh - 60px,620px)}  /* whole under the bar on a shorter phone too; the step itself holds from 560 */
 }
 @media (min-width:1200px){ .devices{--d:.977px} }
-@media (max-width:700px){   /* the big screen across the page; under it the phone, large enough for its settings to be read, and the tablet beside it */
-  .devices{--d:min(1px,(100vw - 32px)/379); width:calc(379*var(--d)); height:calc(642*var(--d))} .devices>*{border-width:calc(5*var(--d))}
-  .screen{left:0; width:calc(379*var(--d)); height:calc(217.5*var(--d)); border-radius:calc(13*var(--d))} .screen img{border-radius:calc(8*var(--d))}
-  .devices .phone{width:calc(186*var(--d)); height:calc(389*var(--d)); border-width:calc(5*var(--d)); border-radius:calc(29*var(--d))}
-  .tablet{bottom:calc(126*var(--d)); width:calc(181*var(--d)); height:calc(138*var(--d)); border-radius:calc(14*var(--d))} .tablet img{border-radius:calc(9*var(--d))}
+@media (max-width:700px){   /* what he learns on, and under it his settings */
+  .devices{--d:min(1px,(100vw - 32px)/379); flex-direction:column; gap:calc(20*var(--d))!important; width:calc(379*var(--d)); height:auto}
+  .devices .phone{order:-1; width:calc(216*var(--d)); height:calc(451*var(--d)); margin:0!important}
+  .tablet{width:calc(379*var(--d)); height:calc(287.8*var(--d))} .tablet.upright{width:calc(316*var(--d)); height:calc(416.7*var(--d))}
+  .screen{width:calc(379*var(--d)); height:calc(200.9*var(--d) + max(20px,20*var(--d))); margin-bottom:calc(26*var(--d)); border-width:calc(5*var(--d))} .address{height:max(20px,20*var(--d))} .screen::after{height:calc(26*var(--d))}
+  .devices .set{align-self:center!important; width:calc(330*var(--d))!important; height:calc(254*var(--d))!important; margin:0!important} .card{width:calc(330*var(--d)); height:calc(82*var(--d)); padding:0!important}
 }
 @media (max-width:800px){ .steps{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 14px; width:100%; max-width:440px; margin-inline:auto} .step{width:auto} .pic{height:auto; aspect-ratio:3/4} .step+.step::before{display:none} }
 @media (max-width:760px){
