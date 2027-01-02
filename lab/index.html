@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- asasly.com/lab/: the lessons being made, as they stand on a phone's screen, for the one who judges them (asked by the owner, 1 Jan 2027). No page leads here and search engines are told to leave.
+<!-- asasly.com/lab/: the door to what the site does not show yet, for the one who judges it (asked by the owner, 1 and 2 Jan 2027): his list, and behind it each page, as /lab/?its-name. No page leads here and search engines are told to leave.
      What it opens is in lab-files/, put there by site_lab.py and encrypted before it leaves our hands, since everything on this site can be read by anyone. It opens by a word that its owner chose and
      that nobody else was ever given: on his device the word makes a pair of keys (PBKDF2, then X25519); the half that only locks is the code he sends us, and the half that opens never leaves the device. -->
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تجربة الدروس — Asasly</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بابي — Asasly</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="stylesheet" href="/assets/fonts.css?v=ea181f207a">
 <style>
@@ -20,19 +20,20 @@ button.quiet{background:none;color:inherit;text-decoration:underline;font-weight
 button:disabled{opacity:.5}:focus-visible{outline:3px solid #ffa552;outline-offset:2px}
 #say{margin:12px 0 0;min-height:30px}#say.bad{color:var(--bad);font-weight:600}
 </style></head><body><main>
-<img src="/assets/img/mark.webp" alt=""><h1>تجربة الدروس</h1>
-<form id="open" hidden><p>اكتب كلمتك لتفتح الدروس. وهذا الجهازُ يتذكّرها بعد ذلك.</p>
+<img src="/assets/img/mark.webp" alt=""><h1>بابي</h1>
+<form id="open" hidden><p>اكتب كلمتك لتفتح صفحاتك. وهذا الجهازُ يتذكّرها بعد ذلك.</p>
 <label for="word">كلمتك</label><input id="word" type="password" autocomplete="current-password" required><button>افتح</button><br><button type="button" class="quiet" id="anew">أريد كلمةً جديدة</button></form>
 <form id="make" hidden><p>اختر كلمةً لا يعرفها غيرُك، من ١٢ حرفاً فأكثر. أربعُ كلماتٍ لا رابطَ بينها أقوى من كلمةٍ واحدة.</p>
 <label for="one">كلمتك الجديدة</label><input id="one" type="password" autocomplete="new-password" minlength="12" required>
 <label for="two">اكتبها مرّةً ثانية</label><input id="two" type="password" autocomplete="new-password" required><button>اصنع الرمز</button></form>
-<section id="code" hidden><p>هذا رمزُك. أرسله إلى محادثة «موقع و منصات»: هو يُغلق الدروسَ ولا يفتحها، فليس سرّاً. أمّا كلمتُك فلا ترسلها إلى أحد.</p>
+<section id="code" hidden><p>هذا رمزُك. أرسله إلى محادثة «موقع و منصات»: هو يُغلق صفحاتك ولا يفتحها، فليس سرّاً. أمّا كلمتُك فلا ترسلها إلى أحد.</p>
 <textarea id="text" readonly aria-label="الرمز"></textarea><button type="button" id="copy">انسخ الرمز</button></section>
 <p id="say" role="status"></p></main>
 <script>
 (async()=>{
 const $=i=>document.getElementById(i),S=crypto.subtle,utf=new TextEncoder(),from=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const say=(t,bad)=>{$('say').textContent=t;$('say').className=bad?'bad':''},show=n=>['open','make','code'].forEach(i=>$(i).hidden=i!==n);
+const WHICH=(/^\?([a-z]+)/.exec(location.search)||[])[1]||'home',DIR='/lab-files/'+(WHICH==='lessons'?'':WHICH+'/');
 if(!window.DecompressionStream||!S) return say('هذا المتصفّح قديم. افتح الصفحةَ بآخر نسخةٍ من كروم.',1);
 const X={name:'X25519'},BASE=new Uint8Array(32);BASE[0]=9;
 // the word, always written the same way whatever the keyboard, to the half that opens
@@ -44,20 +45,21 @@ const meet=async(mine,theirs)=>S.deriveBits({name:'X25519',public:await S.import
 // the opening half is kept in this browser as a key that no script can read out
 const store=(way,f)=>new Promise((yes,no)=>{const r=indexedDB.open('asasly-lab',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',way),q=f(t.objectStore('k'));t.oncomplete=()=>{r.result.close();yes(q.result)};t.onerror=()=>no(t.error)}});
 const keep=k=>store('readwrite',s=>s.put(k,'k')).catch(()=>{}),kept=()=>store('readonly',s=>s.get('k')).catch(()=>null);
-const read=async(name,fresh)=>{const r=await fetch('/lab-files/'+name,fresh?{cache:'no-store'}:{});if(!r.ok) throw Object.assign(new Error(name),{status:r.status});return new Uint8Array(await r.arrayBuffer())};
+const read=async(name,fresh)=>{const r=await fetch(DIR+name,fresh?{cache:'no-store'}:{});if(!r.ok) throw Object.assign(new Error(name),{status:r.status});return new Uint8Array(await r.arrayBuffer())};
 const unlock=async(key,iv,body)=>new Uint8Array(await S.decrypt({name:'AES-GCM',iv},await S.importKey('raw',key,'AES-GCM',false,['decrypt']),body));
 async function list(k,locked){   // 32 bytes of the sender's half, made for this one list, then the list
   const theirs=locked.slice(0,32),h=await S.importKey('raw',await meet(k,theirs),'HKDF',false,['deriveBits']);
   return JSON.parse(new TextDecoder().decode(await unlock(await S.deriveBits({name:'HKDF',hash:'SHA-256',salt:theirs,info:utf.encode('asasly lab')},h,256),new Uint8Array(12),locked.slice(32))))}
 async function open(parts){
-  let n=0;say('تُحمَّل الدروس…');
-  const got=await Promise.all(parts.map(async([name,key])=>{const b=await unlock(from(key),new Uint8Array(12),await read(name+'.bin'));const t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();say('تُحمَّل الدروس… '+Math.round(++n/parts.length*100).toLocaleString('ar-EG-u-nu-arab')+'٪');return t}));
+  let n=0;say('تُحمَّل الصفحة…');
+  const got=await Promise.all(parts.map(async([name,key])=>{const b=await unlock(from(key),new Uint8Array(12),await read(name+'.bin'));const t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();say('تُحمَّل الصفحة… '+Math.round(++n/parts.length*100).toLocaleString('ar-EG-u-nu-arab')+'٪');return t}));
   const page=await new Blob(got).text();document.open();document.write(page);document.close()}
 let locked=null;
 try{locked=await read('list.bin',1)}catch(e){if(e.status!==404) return say('لا تصل الصفحةُ إلى الشبكة الآن. أعد فتحها بعد قليل.',1)}
-const late='لم تكتمل الدروسُ في الطريق. أعد فتح الصفحة.';
+const late='لم تكتمل الصفحةُ في الطريق. أعد فتح الصفحة.';
 if(locked){const k=await kept();if(k){let parts=null;try{parts=await list(k,locked)}catch(e){}
   if(parts) try{return await open(parts)}catch(e){return say(late,1)}}}
+if(!locked&&WHICH!=='home') return say('ليست هذه الصفحةُ هنا الآن.',1);
 show(locked?'open':'make');say('');
 $('anew').onclick=()=>{show('make');say('')};
 $('open').onsubmit=async e=>{e.preventDefault();const b=$('open').querySelector('button');b.disabled=true;say('لحظة…');let parts,k;
